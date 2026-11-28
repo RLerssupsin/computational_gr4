@@ -12,7 +12,7 @@ PRIMARY KEY (hospital_id)
 );
 
 INSERT INTO Hospitals (name, address, number_of_beds, hospital_type, accreditation_year, emergency_services) VALUES
-('Royal Devon & Exe General Hospital', '24 Barrack Road, Exeter', 740, 'Teaching', 1978, 1), 
+('Royal Devon & Exe General Hospital', '24 Barrack Road, Exeter', 740, 'Teaching', 2016, 1), 
 ('St. Jude Infirmary', '118 Victoria Street, Bristol', 580, 'General', 1986, 1), 
 ('Northern Star Community Hospital', '14 Church Lane, York', 145, 'Community', 2011, 0), 
 ('Cotswold Orthopedic & Joint Centre', '88 Lansdown Road, Cheltenham', 90, 'Specialty', 2016, 0), 
@@ -21,7 +21,7 @@ INSERT INTO Hospitals (name, address, number_of_beds, hospital_type, accreditati
 ('Pennine Ridge Rehabilitation Unit', '62 Moorgate Road, Sheffield', 160, 'Rehabilitation', 2009, 0), 
 ('Thameside Children’s Hospital', '95 Blackfriars Road, London', 310, 'Pediatric', 1992, 1), 
 ('Loch Lomond Mental Health Hospital', '19 Station Road, Stirling', 180, 'Psychiatric', 2004, 0), 
-('Cambridgeshire University Medical Centre', '500 Hills Road, Cambridge', 910, 'Teaching', 1971, 1), 
+('Cambridgeshire University Medical Centre', '500 Hills Road, Cambridge', 910, 'Teaching', 2020, 1), 
 ('Solent Bay Community Hospital', '73 Palmerston Road, Portsmouth', 135, 'Community', 2013, 1), 
 ('Chiltern Heart & Vascular Institute', '204 High Street, High Wycombe', 115, 'Specialty', 2018, 0), 
 ('Mendips Regional Hospital', '340 Wells Road, Bath', 485, 'General', 1990, 1), 
