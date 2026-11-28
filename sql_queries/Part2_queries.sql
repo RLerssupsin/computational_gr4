@@ -5,11 +5,15 @@ SELECT  'Oliver Bennett',
         '24 Willowmere Lane, Exeter'
         ;
 Call selecting_doctor();        
+-- Checking if the patient has been added
+SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
 
--- 2.Modify address of patient_id 10,
+-- 2.Modify address of patient_id 10 to 24 Willowmere Lane, Exeter
 UPDATE Patients
 SET address = '24 Willowmere Lane, Exeter'
 WHERE patient_id = 10;
+-- Checking weather the patient's address has been updated
+SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 
 -- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id = 20
 SELECT pa.name as Patient_name, pa.address as Patient_address, 
@@ -49,7 +53,7 @@ INNER JOIN Diseases as di
 ON do.specialty_id = di.specialty_id
 LEFT JOIN Specialties as sp
 ON do.specialty_id = sp.specialty_id
-WHERE di.name = 'Acute bacterial cystitis';
+WHERE di.name = 'Type 2 diabetes mellitus';
 
 --7. List all lab results for all patients over the age of 60.
 SELECT pa.name as Patient_name, TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) AS Age,
@@ -67,7 +71,7 @@ SELECT pa.name as Patient_name, ap.date as Appointment_date,
 FROM Appointments as ap
 INNER JOIN Patients as pa
 ON ap.patient_id = pa.patient_id
-WHERE pa.patient_id = 60;
+WHERE pa.patient_id = 10;
 
 --9.Print a list of all appointments for a given doctor.
 SELECT do.name as Doctor_name, ap.date as Appointment_date,
