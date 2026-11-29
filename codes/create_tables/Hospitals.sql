@@ -5,7 +5,7 @@
 USE hospital_db;
 
 CREATE TABLE Hospitals (
-hospital_id INT unsigned NOT NULL AUTO_INCREMENT,
+hospital_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
 name varchar(255) NOT NULL UNIQUE,
 address varchar(255) NOT NULL,
 number_of_beds INT unsigned NOT NULL,
