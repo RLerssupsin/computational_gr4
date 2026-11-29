@@ -1,3 +1,5 @@
+USE hospital_db;
+
 -- 1. Add specialty_id column to Doctors table
 ALTER TABLE Doctors
     ADD COLUMN specialty_id INT UNSIGNED NULL,
