@@ -1,11 +1,12 @@
 USE hospital_db;
 
-DROP TABLE IF EXISTS Medications;
-
+-- 1.Create Medications table
 CREATE TABLE Medications (
     med_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
+    name VARCHAR(100) NOT NULL
 );
+
+-- 2.Insert 30 medications into the table
 INSERT INTO Medications (med_id, name) VALUES
 (1, 'Metformin'),
 (2, 'Atorvastatin'),
