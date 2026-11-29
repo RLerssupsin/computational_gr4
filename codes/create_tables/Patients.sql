@@ -1,6 +1,9 @@
+-- 1.Create Patients table
+
+-- 2.Insert 600 patients's name, DOB and address
+
 USE hospital_db;
 
--- Create Patients table
 CREATE TABLE Patients (
     patient_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name       VARCHAR(100) NULL,
@@ -11,7 +14,6 @@ CREATE TABLE Patients (
         FOREIGN KEY (doctor_id) REFERENCES Doctors(doctor_id)
 );
 
--- Insert 600 patients's name, DOB and address
 INSERT INTO Patients (name, DOB, address) VALUES
 ('Morag Paterson', '1989-09-24', '21 Thornton Road, London, N15 9ER'),
 ('Ioana Zielinska', '1943-08-17', '60 Moorland Road, Manchester, M3 4ND'),
