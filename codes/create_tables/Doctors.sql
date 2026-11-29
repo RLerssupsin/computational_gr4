@@ -1,6 +1,8 @@
+-- 1. Create Doctors table
+
+-- 2. Insert 100 generated doctor’s names, DOB and addresse.  
 USE hospital_db;
 
--- Create Doctors table
 CREATE TABLE Doctors (
   doctor_id   INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name        VARCHAR(100) NULL,
@@ -11,7 +13,6 @@ CREATE TABLE Doctors (
         REFERENCES Hospitals (hospital_id);
 );
 
--- Insert 100 generated doctor’s names, DOB and addresse.  
 INSERT INTO Doctors (name, DOB, address) VALUES
 ('Dr Amelia Hughes', '1974-03-12', '14 Elm Grove, Bristol, BS6 5LT'),
 ('Dr Rajesh Patel', '1968-11-04', '27 Belgrave Road, Leicester, LE4 6AR'),
