@@ -1,9 +1,6 @@
--- 1. Create Hospitals table
-
--- 2. Insert 40 generated hospital's data
-
 USE hospital_db;
 
+-- 1. Create Hospitals table
 CREATE TABLE Hospitals (
 hospital_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
 name varchar(255) NOT NULL UNIQUE,
@@ -15,6 +12,7 @@ emergency_services BOOLEAN NOT NULL,
 PRIMARY KEY (hospital_id)
 );
 
+-- 2. Insert 40 generated hospital's data
 INSERT INTO Hospitals (name, address, number_of_beds, hospital_type, accreditation_year, emergency_services) VALUES
 ('Royal Devon & Exe General Hospital', '24 Barrack Road, Exeter', 740, 'Teaching', 2016, 1), 
 ('St. Jude Infirmary', '118 Victoria Street, Bristol', 580, 'General', 1986, 1), 
