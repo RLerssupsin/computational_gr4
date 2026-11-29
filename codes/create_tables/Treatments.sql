@@ -1,3 +1,4 @@
+USE hospital_db;
 
 -- 1.Create Treatments table
 -- A disease can be treated with more than one medication, and a medication can be used to treat more than one disease. 
