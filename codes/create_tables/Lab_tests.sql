@@ -1,8 +1,6 @@
--- 1.Create Lab_tests table
-
--- 2.Insert 30 Lab_tests data
 USE hospital_db;
 
+-- 1.Create Lab_tests table
 CREATE TABLE Lab_tests (
 
     test_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -12,6 +10,7 @@ CREATE TABLE Lab_tests (
 
 );
 
+-- 2.Insert 30 Lab_tests data
 INSERT INTO Lab_tests (test_name) VALUES
 ('Full Blood Count'),
 ('Liver Function Test'),
