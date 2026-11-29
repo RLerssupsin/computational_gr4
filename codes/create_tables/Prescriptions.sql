@@ -1,9 +1,6 @@
--- 1.Create Prescriptions table
-
--- 2.Load 500 genereated prescriptions from prescriptions.txt into the table
-
 USE hospital_db;
 
+-- 1.Create Prescriptions table
 CREATE TABLE Prescriptions (
     prescript_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `date` DATE NOT NULL,
@@ -21,6 +18,7 @@ CREATE TABLE Prescriptions (
         FOREIGN KEY (patient_id) REFERENCES Patients(patient_id)
 );
 
+-- 2.Load 500 genereated prescriptions from prescriptions.txt into the table
 LOAD DATA LOCAL INFILE 'codes/raw_data/prescriptions.txt'
 INTO TABLE Prescriptions
 FIELDS TERMINATED BY '\t'
