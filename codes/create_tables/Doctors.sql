@@ -13,7 +13,7 @@ CREATE TABLE Doctors (
   address     VARCHAR(200)NULL,
   hospital_id INT UNSIGNED NULL
   FOREIGN KEY (hospital_id)
-        REFERENCES Hospitals (hospital_id);
+        REFERENCES Hospitals(hospital_id);
 );
 
 INSERT INTO Doctors (name, DOB, address) VALUES
