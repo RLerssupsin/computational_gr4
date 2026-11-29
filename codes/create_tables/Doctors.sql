@@ -11,7 +11,7 @@ CREATE TABLE Doctors (
   name        VARCHAR(100) NULL,
   DOB         DATE NULL,
   address     VARCHAR(200)NULL,
-  hospital_id INT UNSIGNED NULL
+  hospital_id INT UNSIGNED NULL,
   FOREIGN KEY (hospital_id)
         REFERENCES Hospitals(hospital_id);
 );
