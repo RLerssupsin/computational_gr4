@@ -1,5 +1,5 @@
 USE hospital_db;
-
+-- Create Appointments table
 CREATE TABLE Appointments (
     appoint_id INT AUTO_INCREMENT PRIMARY KEY,
     `date` DATE NOT NULL,
@@ -11,6 +11,7 @@ CREATE TABLE Appointments (
         UNIQUE (doctor_id, `date`, `time`)
 );
 
+-- Load data from appointment.txt into Appointments table
 LOAD DATA LOCAL INFILE 'codes/raw_data/appointments.txt'
 INTO TABLE Appointments
 FIELDS TERMINATED BY '\t'
