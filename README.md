@@ -85,4 +85,35 @@ The project demonstrates the use of SQL for:
 
 ## Queries and Functionality
 
+1. Print a list of all doctors from a particular hospital
+2. Print a list of all prescriptions for a particular patient, ordered by the prescription date
+3. Print a list of all prescriptions that a particular doctor has prescribed
+4. Print a table showing all prescriptions ordered by patient name alphabetically
+5. Add a new customer to the database, including being registered with one of the
+   doctors
+6. Modify address details of an existing customer
+7. Print a list of all patient names and addresses for patients registered to doctors
+   based at one particular hospital - that could be used for posting information mail to
+   all of one hospital’s registered patients
+8. Print a list of all doctors based at Teaching hospitals which were accredited between
+   2015-2024
+9. List all patients who may have a particular disease based on which medication they
+   have been prescribed
+10. List all doctors based at who specialize in a particular disease
+11. List all lab results for all patients over the age of 60.
+12. Print a list of all appointments for a given patient
+13. Print a list of all appointments for a given doctor
+14. Print all prescriptions made from a particular hospital ordered alphabetically by the
+    name of the medication being prescribed - The output of this SQL query should
+    include only these 4 columns: the medication name, the name of doctor who
+    prescribed it, the name of the patient, and the name of hospital
+15. Print a list of all lab results from all hospitals that were accredited between 2013-
+    2020
+16. Identify which doctor has made the most prescriptions
+17. Print a list of all doctors at the hospital with biggest size (number of beds)
+18. A list of all hospital names which were accredited prior to 2015 and do have
+    Emergency Service facilities
+19. A list of patients registered with doctors who are based at hospital with <400 beds
 
+
+## Database Setup and How to Use it
