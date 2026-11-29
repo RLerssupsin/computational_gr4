@@ -3,7 +3,7 @@ USE hospital_db;
 -- Create Medications table
 CREATE TABLE Medications (
     med_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100)
+    name VARCHAR(100) NOT NULL
 );
 
 -- Insert 30 medications into the table
