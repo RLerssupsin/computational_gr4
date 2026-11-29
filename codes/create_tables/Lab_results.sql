@@ -1,9 +1,6 @@
--- 1. Create Lab_results table
-
--- 2. Load 100 genereated lab results from lab_results.txt into the table
-
 USE hospital_db;
 
+-- 1. Create Lab_results table
 CREATE TABLE Lab_results (
     result_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     date DATE NOT NULL,
@@ -24,6 +21,7 @@ CREATE TABLE Lab_results (
         FOREIGN KEY (doctor_id) REFERENCES Doctors(doctor_id)
 );
 
+-- 2. Load 100 genereated lab results from lab_results.txt into the table
 LOAD DATA LOCAL INFILE 'codes/raw_data/lab_results.txt'
 INTO TABLE Lab_results
 FIELDS TERMINATED BY '\t'
