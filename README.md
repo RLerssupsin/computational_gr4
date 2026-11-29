@@ -86,7 +86,8 @@ The project demonstrates the use of SQL for:
 
 ## Database Setup and How to Use it
 
-**Clone the computational_gr4 repository to the Ubuntu server**
+<details>
+<summary> Clone the computational_gr4 repository to the Ubuntu server </summary>
 
   1. Connect to the Ubuntu server 
      - Open the terminal 
@@ -281,7 +282,7 @@ The project demonstrates the use of SQL for:
          ORDER BY RAND() \
          LIMIT 20;
 
-
+</details>
 
 
 
