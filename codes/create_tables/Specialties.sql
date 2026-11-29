@@ -1,3 +1,5 @@
+USE hospital_db;
+
 -- 1.Create Specialty look up table
 -- The Specialties table will be used to look up and assign a specialty_id to records in the Doctors and Diseases tables. 
 -- Referencing this lookup table ensures that each assigned specialty exists and prevents spelling mismatches when joining the tables in queries.
