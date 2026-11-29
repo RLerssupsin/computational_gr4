@@ -10,7 +10,7 @@
 ---
 >The group project part of Computational_skill module in MSc Health Data Science, University of Exeter
 
-<details open>
+<details>
 <summary> Group's members </summary>
 
 | No.  | Name                    |    Program                          | Student ID |
