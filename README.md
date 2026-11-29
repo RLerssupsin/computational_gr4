@@ -73,14 +73,16 @@ The Hospital Table has a one-to-one relationship to the Doctor's table on hospit
 
 The project demonstrates the use of SQL for:
 
-Database and table creations
-The use of primary and foreign keys
-Data types and constraints
-Inserting and Manipulating data
-Filtering and Updating data records
-Joining one or more tables
-Aggregate functions e.g. COUNT(), AVG()
-Ordering data in ascending or descending order (ASC, DSC)
-Data retrieval using subqueries
+- Database and table creations
+- The use of primary and foreign keys
+- Data types and constraints
+- Inserting and Manipulating data
+- Filtering and Updating data records
+- Joining one or more tables
+- Aggregate functions e.g. COUNT(), AVG()
+- Ordering data in ascending or descending order (ASC, DSC)
+- Data retrieval using subqueries
 
-## 
+## Queries and Functionality
+
+
