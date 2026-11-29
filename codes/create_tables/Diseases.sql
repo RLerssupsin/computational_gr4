@@ -3,9 +3,9 @@ USE hospital_db;
 CREATE TABLE Diseases (
     disease_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR (255) NOT NULL,
-    specialty_id INT UNSIGNED,
-    specialty VARCHAR (255),
-    treatment_guide VARCHAR (255),
+    specialty_id INT UNSIGNED NULL,
+    specialty VARCHAR (255)NULL,
+    treatment_guide VARCHAR (255)NULL,
     FOREIGN KEY (specialty_id) REFERENCES Specialties(specialty_id)
 );
 
