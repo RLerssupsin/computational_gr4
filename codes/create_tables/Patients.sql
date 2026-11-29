@@ -3,9 +3,9 @@ USE hospital_db;
 -- Create Patients table
 CREATE TABLE Patients (
     patient_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name       VARCHAR(100),
-    DOB        DATE,
-    address    VARCHAR(200),
+    name       VARCHAR(100) NULL,
+    DOB        DATE NULL,
+    address    VARCHAR(200)NULL,
     doctor_id  INT UNSIGNED NULL,
     CONSTRAINT fk_patients_doctor
         FOREIGN KEY (doctor_id) REFERENCES Doctors(doctor_id)
