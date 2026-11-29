@@ -1,6 +1,9 @@
 -- 1. Create Doctors table
 
 -- 2. Insert 100 generated doctor’s names, DOB and addresse.  
+
+-- 3. Randomly assign each doctor a hospital_id from the Hospitals table. 
+-- This allows some hospitals to have no doctors and others to have more than one.
 USE hospital_db;
 
 CREATE TABLE Doctors (
@@ -115,8 +118,6 @@ INSERT INTO Doctors (name, DOB, address) VALUES
 ('Dr Farhan Qureshi', '1971-07-09', '68 Cheetham Hill Road, Manchester, M8 8EQ'),
 ('Dr Isabel Fernandes', '1981-05-20', '11 South Street, Dorchester, DT1 1DE');
 
--- Randomly assign each doctor a hospital_id from the Hospitals table. 
---This allows some hospitals to have no doctors and others to have more than one.
 UPDATE Doctors
 SET hospital_id = (
     SELECT hospital_id
