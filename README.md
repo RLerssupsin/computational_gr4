@@ -282,12 +282,33 @@ The project demonstrates the use of SQL for:
          ORDER BY RAND() \
          LIMIT 20;
 
+**Congratulations! You’ve created the hospital_db database.**
+
+ 
+   Now let’s check which tables we have.
+
+  SHOW TABLES;
+
+ 
+  You should see the following output.
+
+   <img width="468" height="222" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
+
+  
+  Then check which stored procedures are available to call.
+
+   SHOW PROCEDURE STATUS WHERE Db = DATABASE();
+
+ 
+  You should see one stored procedure named selecting_doctor.
+
+   <img width="468" height="220" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
+
+
 </details>
 
-
-
-
-
+**Let’s test how the tables work with a variety of SQL queries!**
+ 
 
 ## Queries and Functionality
 
@@ -322,7 +343,9 @@ The project demonstrates the use of SQL for:
 19. A list of patients registered with doctors who are based at hospital with <400 beds
 
 
-
+## Project Files
+ 
+The repository contains SQL scripts for creating the database, defining tables, data insertion and information retrieval through queries. The ERD is also present on the repository giving a visual representation of the database, its tables and the records present within.  
 
 
 
