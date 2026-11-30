@@ -345,7 +345,7 @@ The project demonstrates the use of SQL for:
 
 ## Project Files
  
-The repository has three folders and three files containing different parts of the project. The folder "codes" contains tthe SQL scripts for creating the database, defining tables and data insertion. It also has the raw_data folder holding the data generated for the appointments, diseases, prescriptions and lab_results table. The database file The ERD is also present on the repository giving a visual representation of the database, its tables and the records present within.  
+The repository has three folders and three files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. is also present on the repository giving a visual representation of the database, its tables and the records present within.  
 
 
 
