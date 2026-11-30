@@ -6,7 +6,6 @@
 
 # Project Title: hospital_db
 
-
 ---
 >The group project part of Computational_skill module in MSc Health Data Science, University of Exeter
 
@@ -23,6 +22,16 @@
 
 </details>
 
+## Table of Content
+   - Project Title
+   - Project Overview
+   - Objectives
+   - Database Structure
+   - Entity Relationship Diagram
+   - SQL Features
+   - Database Setup and How to use it
+   - Queries and Functionality
+   - Project Files
 ## Project Overview
 
 This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. SQL queries that return filters such as searching the database for hospitals by accreditation date, bed count etc and updating data e.g. adding a patient and changing an address are also included. 
@@ -345,7 +354,7 @@ The project demonstrates the use of SQL for:
 
 ## Project Files
  
-The repository has three folders and three files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. is also present on the repository giving a visual representation of the database, its tables and the records present within.  
+The repository has three folders and three files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
 
 
 
