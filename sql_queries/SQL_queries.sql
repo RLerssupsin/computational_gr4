@@ -2,7 +2,7 @@
 
  -- 1. Print a list of all doctors from a particular hospital
     
-       SELECT do.doctor_id, do.name, ho.name
+       SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name
        FROM Doctors as do
        INNER JOIN Hospitals as ho
        ON do.hospital_id = ho.hospital_id
@@ -10,7 +10,7 @@
 
   -- 2. Print a list of all prescriptions for a particular patient, ordered by the prescription date
        
-        SELECT pa.patient_id, pa.name, pr.prescript_id, pr.date
+        SELECT pa.patient_id, pa.name, pr.prescript_id, pr.date as prescribed_date
         FROM Prescriptions as pr
         LEFT JOIN Patients as pa
         ON pr.patient_id = pa.patient_id
