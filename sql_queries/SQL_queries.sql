@@ -6,11 +6,11 @@
        FROM Doctors as do
        INNER JOIN Hospitals as ho
        ON do.hospital_id = ho.hospital_id
-       WHERE do.hospital_id = 4
+       WHERE do.hospital_id = 4;
 
   -- 2. Print a list of all prescriptions for a particular patient, ordered by the prescription date
        
-        SELECT pa.patient_id, pa.name, pr.prescript_id, pr.date as prescribed_date
+        SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date
         FROM Prescriptions as pr
         LEFT JOIN Patients as pa
         ON pr.patient_id = pa.patient_id
@@ -20,10 +20,10 @@
 
  -- 3. Print a list of all prescriptions that a particular doctor has prescribed
 
-       SELECT do.doctor_id, do.name, pr.prescript_id 
-       FROM Doctors as do
-       LEFT JOIN Prescriptions as pr
-       ON do.doctor_id = pr.doctor_id
+       SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name
+       FROM Prescriptions as pr
+       LEFT JOIN Doctors as do
+       ON pr.doctor_id = do.doctor_id
        WHERE do.doctor_id = 25;
 
 -- 4. Print a table showing all prescriptions ordered by patient name alphabetically
