@@ -6,7 +6,7 @@
        FROM Doctors as do
        INNER JOIN Hospitals as ho
        ON do.hospital_id = ho.hospital_id
-       WHERE do.hospital_id = 4
+       WHERE do.hospital_id = 4;
 
   -- 2. Print a list of all prescriptions for a particular patient, ordered by the prescription date
        
