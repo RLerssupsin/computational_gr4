@@ -355,7 +355,9 @@ The project demonstrates the use of SQL for:
 
 
 ## Project Files
+<img width="500" height="800" alt="image" src="https://github.com/user-attachments/assets/52e41688-740a-4b6f-b9dd-e533af6dcb3a" />
  
+\
 The repository has three folders and three files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
 
 
