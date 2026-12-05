@@ -5,17 +5,17 @@ SELECT  'Oliver Bennett',
         '24 Willowmere Lane, Exeter'
         ;
 Call selecting_doctor();        
--- Checking if the patient has been added
+-- Checking weather the patient has been added
 SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
 
--- 2.Modify address of patient_id 10 to 24 Willowmere Lane, Exeter
+-- 2.Modify address of patient_id 10 to '24 Willowmere Lane, Exeter'
 UPDATE Patients
 SET address = '24 Willowmere Lane, Exeter'
 WHERE patient_id = 10;
 -- Checking weather the patient's address has been updated
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 
--- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id = 20
+-- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id 20
 SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, pa.address as Patient_address, 
     do.name as Registered_doctor , ho.name as Hospital_based from Patients as pa 
 LEFT JOIN Doctors as do
@@ -35,7 +35,7 @@ WHERE ho.hospital_type = 'Teaching'
 AND ho.accreditation_year BETWEEN 2015 AND 2024;
 
 -- 5.List all patients who may have a particular disease based 
---on which medication they have been prescribed.
+-- on they have been prescribed 'Cetirizine'.
 SELECT pa.patient_id as Patirnt_ID, pa.name as Patient_name, di.name as Disease, me.name as Medication FROM Patients as pa
 INNER JOIN Prescriptions as pr
 ON pa.patient_id = pr.patient_id
@@ -47,7 +47,7 @@ LEFT JOIN Diseases as di
 ON tr.disease_id = di.disease_id
 Where me.name = 'Cetirizine';
 
---6. List all doctors based at who specialize in a particular disease.
+--6. List all doctors based at who specialize in 'Type 2 diabetes mellitus'.
 SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do
 INNER JOIN Diseases as di
 ON do.specialty_id = di.specialty_id
@@ -65,7 +65,7 @@ LEFT JOIN Lab_tests as te
 ON re.test_id = te.test_id
 WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
 
---8.Print a list of all appointments for a given patient.
+--8.Print a list of all appointments for a patient_id 10.
 SELECT ap.appoint_id as Appointment_ID, pa.name as Patient_name, ap.date as Appointment_date,
     ap.time as Appointment_time
 FROM Appointments as ap
@@ -73,7 +73,7 @@ INNER JOIN Patients as pa
 ON ap.patient_id = pa.patient_id
 WHERE pa.patient_id = 10;
 
---9.Print a list of all appointments for a given doctor.
+--9.Print a list of all appointments for a docotr_id 20.
 SELECT ap.appoint_id as Appointment_ID, do.name as Doctor_name, ap.date as Appointment_date,
     ap.time as Appointment_time
 FROM Appointments as ap
@@ -81,13 +81,13 @@ INNER JOIN Doctors as do
 ON ap.doctor_id = do.doctor_id
 WHERE do.doctor_id = 20;
 
---10.	Print all prescriptions made from a particular hospital 
---ordered alphabetically by the name of the medication being prescribed 
+--10.	Print all prescriptions made from a hospital_id 20, 
+-- ordered alphabetically by the name of the medication being prescribed 
 -- The output of this SQL query should include only these 4 columns: 
 --the medication name, the name of doctor who prescribed it, 
 --the name of the patient, and the name of hospital.
 
-SELECT pr.prescript_id as Prescription_ID, me.name as Medication_name, do.name as Prescribed_doctor,
+SELECT me.name as Medication_name, do.name as Prescribed_doctor,
     pa.name as Patient_name, ho.name as Hospital
 FROM Prescriptions as pr
 INNER JOIN Doctors as do
@@ -102,7 +102,7 @@ WHERE ho.hospital_id = 20
 ORDER BY me.name ASC;
 
 -- 11.	Print a list of all lab results from all hospitals that 
---were accredited between 2013-2020.
+-- were accredited between 2013-2020.
 
 SELECT re.result_id as Lab_result_ID, te.test_name as Test_name, re.result as Result, ho.name as Hospital,
     ho.accreditation_year as Accreditation_year
@@ -132,14 +132,14 @@ ON do.hospital_id = ho.hospital_id
 WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
 
 -- 14.A list of all hospital names which were accredited prior to 2015 and 
---do have Emergency Service facilities.
+-- do have Emergency Service facilities.
 SELECT hospital_id as Hospital_ID, `name` as Hospital_name, accreditation_year as Accreditation_year,
     emergency_services as Emergency_service 
 FROM Hospitals
 WHERE accreditation_year < 2015 AND emergency_services = TRUE;
 
---15.A list of patients registered with doctors who are based at 
---hospital with <400 beds.
+-- 15.A list of patients registered with doctors who are based at 
+-- hospital with <400 beds.
 SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, do.name as Doctor_name, ho.name as Hospital,
     ho.number_of_beds as Number_of_beds
 FROM Patients as pa
