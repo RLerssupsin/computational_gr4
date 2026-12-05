@@ -1,40 +1,46 @@
 -- SQL Queries for Data Extraction:
+-- Table aliases used in the queries:
+-- •	hosp = Hospitals
+-- •	doc = Doctors
+-- •	pt = Patients
+-- •	med = Medications
+-- •	pres = Prescriptions 
 
  -- 1. Print a list of all doctors from a hospital_id 4
     
-       SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name
-       FROM Doctors as do
-       INNER JOIN Hospitals as ho
-       ON do.hospital_id = ho.hospital_id
-       WHERE do.hospital_id = 4;
+       SELECT doc.doctor_id, doc.name as doctor_name, hosp.name as hospital_name
+       FROM Doctors as doc
+       INNER JOIN Hospitals as hosp
+       ON doc.hospital_id = hosp.hospital_id
+       WHERE doc.hospital_id = 4;
 
   -- 2. Print a list of all prescriptions for a patient_id 141, ordered by the prescription date
        
-        SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date
-        FROM Prescriptions as pr
-        LEFT JOIN Patients as pa
-        ON pr.patient_id = pa.patient_id
-        WHERE pa.patient_id = 141
+        SELECT pres.prescript_id, pt.patient_id, pt.name as patient_name, pres.date as prescribed_date
+        FROM Prescriptions as pres
+        LEFT JOIN Patients as pt
+        ON pres.patient_id = pt.patient_id
+        WHERE pt.patient_id = 141
         ORDER BY date
         ASC;
 
  -- 3. Print a list of all prescriptions that a doctor_id 25 has prescribed
 
-       SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name
-       FROM Prescriptions as pr
-       LEFT JOIN Doctors as do
-       ON pr.doctor_id = do.doctor_id
-       WHERE do.doctor_id = 25;
+       SELECT pres.prescript_id, doc.doctor_id, doc.name as doctor_name
+       FROM Prescriptions as pres
+       LEFT JOIN Doctors as doc
+       ON pres.doctor_id = doc.doctor_id
+       WHERE doc.doctor_id = 25;
 
 -- 4. Print a table showing all prescriptions ordered by patient name alphabetically
 
-      SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as Medication, pr.date as Prescribed_date, do.name as Doctor_name 
-      FROM Prescriptions as pr
-      LEFT JOIN Patients as pa
-      ON pa.patient_id = pr.patient_id 
-      LEFT JOIN Medications as me
-      ON pr.med_id = me.med_id
-      LEFT JOIN Doctors as do
-      ON pr.doctor_id = do.doctor_id
-      ORDER BY pa.name
+      SELECT pt.name as patient_name, pres.prescript_id as prescription_ID, med.name as medication, pres.date as prescribed_date, doc.name as Doctor_name 
+      FROM Prescriptions as pres
+      LEFT JOIN Patients as pt
+      ON pt.patient_id = pres.patient_id 
+      LEFT JOIN Medications as med
+      ON pres.med_id = med.med_id
+      LEFT JOIN Doctors as doc
+      ON pres.doctor_id = doc.doctor_id
+      ORDER BY pt.name
       ASC;
