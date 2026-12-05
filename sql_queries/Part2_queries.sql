@@ -1,4 +1,4 @@
--- Part2 SQL Queries
+-- Part2 SQL Queries for Data Extraction:
 -- Table aliases used in the queries:
 -- •	hosp = Hospitals
 -- •	doc = Doctors
