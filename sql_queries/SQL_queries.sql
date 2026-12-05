@@ -1,6 +1,6 @@
 -- SQL Queries for Data Extraction:
 
- -- 1. Print a list of all doctors from a particular hospital
+ -- 1. Print a list of all doctors from a hospital_id 4
     
        SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name
        FROM Doctors as do
@@ -8,7 +8,7 @@
        ON do.hospital_id = ho.hospital_id
        WHERE do.hospital_id = 4;
 
-  -- 2. Print a list of all prescriptions for a particular patient, ordered by the prescription date
+  -- 2. Print a list of all prescriptions for a patient_id 141, ordered by the prescription date
        
         SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date
         FROM Prescriptions as pr
@@ -18,7 +18,7 @@
         ORDER BY date
         ASC;
 
- -- 3. Print a list of all prescriptions that a particular doctor has prescribed
+ -- 3. Print a list of all prescriptions that a doctor_id 25 has prescribed
 
        SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name
        FROM Prescriptions as pr
