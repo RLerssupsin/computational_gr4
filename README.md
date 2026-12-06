@@ -151,16 +151,16 @@ Clone the computational_gr4 repository to the Ubuntu server
 **Steps to create the database**
 
 1.	Create and select the hospital_db database using the following command:
-```sql
-       SOURCE codes/create_tables/Create_hospital_db.sql;
-```
+    ```sql
+          SOURCE codes/create_tables/Create_hospital_db.sql;
+    ```
 You should then see an output similar to the following:
 
    <img width="468" alt="image" src="https://github.com/user-attachments/assets/d6197898-d5b8-4025-a231-86e728a8d948" />
 
    Check whether the database has been created using the following command:
     ```sql
-         SHOW DATABASES;
+          SHOW DATABASES;
     ```
    You should then see hospital_db in the list.
 
@@ -170,97 +170,97 @@ You should then see an output similar to the following:
 
     - Create the Hospitals table and insert 40 hospitals data using the following command:
     ```sql
-        SOURCE codes/create_tables/Hospitals.sql;
+          SOURCE codes/create_tables/Hospitals.sql;
     ```
     - Check the column data types and view up to 10 rows using the following commands:    
     ```sql
-        DESCRIBE Hospitals;
+          DESCRIBE Hospitals;
     ```
     or
   	```sql
-        SELECT * FROM Hospitals LIMIT 10;
+          SELECT * FROM Hospitals LIMIT 10;
      ```
 4.	Create the Doctors table
 
     - Create the Doctors table and insert 100 generated names, dates of birth and addresses. Then randomly assign each doctor a hospital_id from the Hospitals table. This allows some hospitals to have no doctors and others to have more than one.
     ```sql
-        SOURCE codes/create_tables/Doctors.sql
+          SOURCE codes/create_tables/Doctors.sql
     ```
     - Check the number of doctors at each hospital using the following command: 
     ```sql
-        SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho 
-        LEFT JOIN Doctors as do 
-        ON ho.hospital_id = do.hospital_id 
-        GROUP BY ho.hospital_id 
-        ORDER BY count(do.doctor_id) ASC; 
+          SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho 
+          LEFT JOIN Doctors as do 
+          ON ho.hospital_id = do.hospital_id 
+          GROUP BY ho.hospital_id 
+          ORDER BY count(do.doctor_id) ASC; 
      ```
 4.	Create the Patients table
    
     - Create the Patients table and insert 600 generated names, dates of birth and addresses. Create a procedure that assigns each patient to a doctor with the fewest patients at the time, choosing randomly if several doctors are tied. This keeps the number of patients per doctor roughly equal. The procedure can also be called when a new patient is added. Run the following command. 
     ```sql
-        SOURCE codes/create_tables/Patients.sql
+          SOURCE codes/create_tables/Patients.sql
     ```
     **Note:** This code may take a while to run because it assigns a doctor_id to one patient at a time.
     - Check whether each doctor has roughly the same number of patients. 
     ```sql
-        SELECT do.name, COUNT(pa.patient_id) as num_patients 
-        FROM Doctors as do 
-        LEFT JOIN Patients as pa 
-        ON do.doctor_id = pa.doctor_id 
-        GROUP BY do.doctor_id;
+          SELECT do.name, COUNT(pa.patient_id) as num_patients 
+          FROM Doctors as do 
+          LEFT JOIN Patients as pa 
+          ON do.doctor_id = pa.doctor_id 
+          GROUP BY do.doctor_id;
     ```
 5.	Create the Medications table
    
     - Create the table and insert 30 medications data using the following command. 
     ```sql
-        SOURCE codes/create_tables/Medications.sql
+          SOURCE codes/create_tables/Medications.sql
     ```  
     - Check the data in the table. 
     ```sql
-        SELECT * FROM Medications;
+          SELECT * FROM Medications;
     ```
 6.	Create the Prescriptions table
    
     - Create the table and insert 500 prescriptions data using the following command. 
     ```sql
-        SOURCE codes/create_tables/Prescriptions.sql
+          SOURCE codes/create_tables/Prescriptions.sql
     ```  
     - Check the data in the table. 
     ```sql
-         SELECT * FROM Prescriptions 
-         ORDER BY RAND() LIMIT 20;
+          SELECT * FROM Prescriptions 
+          ORDER BY RAND() LIMIT 20;
     ```
 7.	Create the Specialties lookup table
 
     - Create the table and insert 22 specialties data using the following command.
     ```sql
-        SOURCE codes/create_tables/Specialties.sql
+          SOURCE codes/create_tables/Specialties.sql
     ```
     - Check the data in the table.
     ```sql
-        SELECT * FROM Specialties;
+          SELECT * FROM Specialties;
     ```
 8.	Create the Diseases table
 
     - Create the table and insert 60 diseases data, assigning the appropriate specialty_id from the Specialties table.
     ```sql
-         SOURCE codes/create_tables/Diseases.sql 
+          SOURCE codes/create_tables/Diseases.sql 
     ```
     - Check the data in the table.
     ```sql
-         SELECT * FROM Diseases LIMIT 20;
+          SELECT * FROM Diseases LIMIT 20;
      ```
 9.	Link doctors to diseases through their specialties
 
     - Add a specialty_id column to the Doctors table. Then randomly select 50 doctors and assign each a random specialty_id from the Specialties table.
     ```sql  
-         SOURCE codes/create_tables/Doctor_specialty_id.sql 
+          SOURCE codes/create_tables/Doctor_specialty_id.sql 
     ```        
     - Check which doctors have been assigned a specialty_id.
     ```sql
-         SELECT name, specialty_id 
-         FROM Doctors 
-         WHERE specialty_id IS NOT NULL;
+          SELECT name, specialty_id 
+          FROM Doctors 
+          WHERE specialty_id IS NOT NULL;
     ```
 10.	Create the Treatments junction table
 
@@ -276,7 +276,7 @@ You should then see an output similar to the following:
 
     - Create the table and insert 600 appointments records.
     ```sql
-         SOURCE codes/create_tables/Appointments.sql
+          SOURCE codes/create_tables/Appointments.sql
     ```
     - Check the data in the table.
     ```sql
@@ -288,7 +288,7 @@ You should then see an output similar to the following:
 
     - Create the table and insert 30 lab tests records.
     ```sql
-         SOURCE codes/create_tables/Lab_tests.sql
+          SOURCE codes/create_tables/Lab_tests.sql
     ```
     - Check the data in the table.
     ```sql
@@ -299,13 +299,13 @@ You should then see an output similar to the following:
 
     - Create the table and insert 100 lab results.
     ```sql
-         SOURCE codes/create_tables/Lab_results.sql
+          SOURCE codes/create_tables/Lab_results.sql
     ```
     - Check the data in the table.
     ```sql
-         SELECT * FROM Lab_results 
-         ORDER BY RAND() 
-         LIMIT 20;
+          SELECT * FROM Lab_results 
+          ORDER BY RAND() 
+          LIMIT 20;
     ```
 **Congratulations! You’ve created the hospital_db database.**
 
