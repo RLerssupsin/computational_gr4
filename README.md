@@ -469,7 +469,21 @@ ON do.specialty_id = sp.specialty_id \
 WHERE di.name = 'Type 2 diabetes mellitus';
 
 </details>
-12. List all lab results for all patients over the age of 60.
+
+<details>
+<summary> List all lab results for all patients over the age of 60 </summary>
+
+\
+SELECT re.result_id as Lab_result_ID, pa.name as Patient_name, TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) AS Age,
+    te.test_name as Test_name, re.result as Result, re.date as Reported_date \
+From Lab_results as re \
+INNER JOIN Patients as pa \
+ON re.patient_id = pa.patient_id \
+LEFT JOIN Lab_tests as te \
+ON re.test_id = te.test_id \
+WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
+
+</details>
 13. Print a list of all appointments for a given patient
 14. Print a list of all appointments for a given doctor
 15. Print all prescriptions made from a particular hospital ordered alphabetically by the
