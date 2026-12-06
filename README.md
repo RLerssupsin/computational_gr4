@@ -639,7 +639,7 @@ Checking weather the patient's address has been updated
 ```
 </details>
 
-## Project Files and Folders
+## Project Files
 <img width="500" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/main/project_plan/github_folder_tree/github_folder_tree.png?raw=true" />
 
 \
