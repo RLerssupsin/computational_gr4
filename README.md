@@ -606,6 +606,7 @@ Checking weather the patient's address has been updated
 <summary> Print a list of all doctors at the hospital with biggest size (number of beds) </summary>
 
 ```sql
+      SELECT doc.doctor_id, doc.name as doctor_name, hosp.name as hospital, hosp.number_of_beds
       FROM Doctors as doc
       INNER JOIN Hospitals as hosp
       ON doc.hospital_id = hosp.hospital_id
