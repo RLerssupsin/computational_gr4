@@ -419,7 +419,7 @@ You should then see an output similar to the following:
       INSERT INTO Patients (name, DOB, address)
       SELECT  'Oliver Bennett',
               '1987-09-16',
-              '24 Willowmere Lane, Exeter'
+              '24 Willowmere Lane, Exeter, EX4 7DP'
               ;
       Call selecting_doctor();
 ```        
@@ -430,11 +430,11 @@ Checking weather the patient has been added
   </details>
   
 <details>
- <summary> Modify address of patient_id 10 to '24 Willowmere Lane, Exeter' </summary>
+ <summary> Modify address of patient_id 10 to 47 Willowmere Close, Exeter, EX4 7XZ </summary>
 
 ```sql
       UPDATE Patients
-      SET address = '24 Willowmere Lane, Exeter'
+      SET address = '47 Willowmere Close, Exeter, EX4 7XZ'
       WHERE patient_id = 10;
 ```
 Checking weather the patient's address has been updated
