@@ -522,7 +522,7 @@ Checking weather the patient's address has been updated
 </details>
 
 <details>
-<summary> Print a list of all appointments for a given patient </summary>
+<summary> Print a list of all appointments for a patient_id 10 </summary>
 
 ```sql
       SELECT appt.appoint_id as appointment_id, pt.name as patient_name, appt.date as appointment_date,
@@ -535,7 +535,7 @@ Checking weather the patient's address has been updated
 </details>
 
 <details>
-<summary> Print a list of all appointments for a given doctor </summary> 
+<summary> Print a list of all appointments for a docotr_id 20 </summary> 
 
 ```sql
       SELECT appt.appoint_id as appointment_id, doc.name as doctor_name, appt.date as appointment_date,
@@ -548,10 +548,9 @@ Checking weather the patient's address has been updated
 </details>
 
 <details>
-<summary> Print all prescriptions made from a particular hospital ordered alphabetically by the
-    name of the medication being prescribed - The output of this SQL query should
-    include only these 4 columns: the medication name, the name of doctor who
-    prescribed it, the name of the patient, and the name of hospital </summary>
+<summary> Print all prescriptions made from a hospital_id 20 ordered alphabetically by the
+    name of the medication being prescribed - The output of this SQL query will
+    include 4 columns: medication_name, prescribed_doctor, patient_name, hospital_name </summary>
 
 ```sql
       SELECT med.name as medication_name, doc.name as prescribed_doctor,
