@@ -357,7 +357,22 @@ SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
        WHERE do.doctor_id = 25;
 
 </details>
-5. Print a table showing all prescriptions ordered by patient name alphabetically
+<details>
+
+  <summary> Print a table showing all prescriptions ordered by patient name alphabetically </summary>
+
+\
+SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as Medication, pr.date as Prescribed_date, do.name as Doctor_name \
+      FROM Prescriptions as pr \
+      LEFT JOIN Patients as pa \
+      ON pa.patient_id = pr.patient_id \
+      LEFT JOIN Medications as me \
+      ON pr.med_id = me.med_id \
+      LEFT JOIN Doctors as do \
+      ON pr.doctor_id = do.doctor_id \
+      ORDER BY pa.name \
+      ASC;
+</details>
 <details>
 <summary>Add a new customer to the database, including being registered with one of the
    doctors </summary>
