@@ -16,22 +16,21 @@
 INSERT INTO Patients (name, DOB, address)
 SELECT  'Oliver Bennett',
         '1987-09-16',
-        '24 Willowmere Lane, Exeter'
+        '24 Willowmere Lane, Exeter, EX4 7DP'
         ;
 Call selecting_doctor();        
 -- Checking weather the patient has been added
 SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
 
--- 2.Modify address of patient_id 10 to '24 Willowmere Lane, Exeter'
+-- 2.Modify address of patient_id 10 to '47 Willowmere Close, Exeter, EX4 7XZ'
 UPDATE Patients
-SET address = '24 Willowmere Lane, Exeter'
+SET address = '47 Willowmere Close, Exeter, EX4 7XZ'
 WHERE patient_id = 10;
 -- Checking weather the patient's address has been updated
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 
 -- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id 20
--- that could be used for posting information mail to
-all of one hospital’s registered patients.
+-- that could be used for posting information mail to all of one hospital’s registered patients.
 SELECT pt.patient_id, pt.name as patient_name, pt.address as patient_address, 
     doc.name as registered_doctor ,hosp.hospital_id, hosp.name as hospital_based 
 FROM Patients as pt 
