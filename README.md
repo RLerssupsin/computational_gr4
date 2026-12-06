@@ -327,10 +327,10 @@ The project demonstrates the use of SQL for:
 <summary> Print a list of all doctors from a particular hospital </summary>
 
 ```sql
-   SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name \
-       FROM Doctors as do \
-       INNER JOIN Hospitals as ho \
-       ON do.hospital_id = ho.hospital_id \
+   SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name 
+       FROM Doctors as do 
+       INNER JOIN Hospitals as ho 
+       ON do.hospital_id = ho.hospital_id 
        WHERE do.hospital_id = 4; 
 ```
 
@@ -339,75 +339,75 @@ The project demonstrates the use of SQL for:
 <details>
 <summary> Print a list of all prescriptions for a particular patient, ordered by the prescription date </summary>
 
-\
-SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
-        FROM Prescriptions as pr \
-        LEFT JOIN Patients as pa \
-        ON pr.patient_id = pa.patient_id \
-        WHERE pa.patient_id = 141 \
-        ORDER BY date \
+```sql
+   SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date 
+        FROM Prescriptions as pr 
+        LEFT JOIN Patients as pa 
+        ON pr.patient_id = pa.patient_id 
+        WHERE pa.patient_id = 141 
+        ORDER BY date 
         ASC;
-        
+  ```      
 </details>
 
 <details>
 <summary> Print a list of all prescriptions that a particular doctor has prescribed </summary> 
 
-\
- SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name \
-       FROM Prescriptions as pr \
-       LEFT JOIN Doctors as do \
-       ON pr.doctor_id = do.doctor_id \
+```sql
+   SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name 
+       FROM Prescriptions as pr 
+       LEFT JOIN Doctors as do 
+       ON pr.doctor_id = do.doctor_id 
        WHERE do.doctor_id = 25;
-
+```
 </details>
 
 <details>
 
   <summary> Print a table showing all prescriptions ordered by patient name alphabetically </summary>
 
-\
-SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as Medication, pr.date as Prescribed_date, do.name as Doctor_name \
-      FROM Prescriptions as pr \
-      LEFT JOIN Patients as pa \
-      ON pa.patient_id = pr.patient_id \
-      LEFT JOIN Medications as me \
-      ON pr.med_id = me.med_id \
-      LEFT JOIN Doctors as do \
-      ON pr.doctor_id = do.doctor_id \
-      ORDER BY pa.name \
+```sql
+   SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as Medication, pr.date as Prescribed_date, do.name as Doctor_name 
+      FROM Prescriptions as pr 
+      LEFT JOIN Patients as pa 
+      ON pa.patient_id = pr.patient_id 
+      LEFT JOIN Medications as me 
+      ON pr.med_id = me.med_id 
+      LEFT JOIN Doctors as do 
+      ON pr.doctor_id = do.doctor_id 
+      ORDER BY pa.name 
       ASC;
-      
+```   
 </details>
 
 <details>
 <summary> Add a new customer to the database, including being registered with one of the
    doctors </summary>
 
-  \
-  INSERT INTO Patients (name, DOB, address) \
-   SELECT  'Oliver Bennett', \
-        '1987-09-16', \
-        '24 Willowmere Lane, Exeter' \
-        ; \
-Call selecting_doctor();       \
-\
--- Checking if the patient has been added \
-SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';  
+```sql
+   INSERT INTO Patients (name, DOB, address) 
+   SELECT  'Oliver Bennett', 
+        '1987-09-16', 
+        '24 Willowmere Lane, Exeter' 
+        ; 
+Call selecting_doctor();       
 
+-- Checking if the patient has been added 
+   SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
+```
   </details>
   
 <details>
  <summary> Modify address details of an existing customer </summary>
 
-\
-UPDATE Patients \
-SET address = '24 Willowmere Lane, Exeter' \
-WHERE patient_id = 10; \
-\
--- Checking weather the patient's address has been updated \
-SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
+```sql
+   UPDATE Patients 
+   SET address = '24 Willowmere Lane, Exeter' 
+   WHERE patient_id = 10; 
 
+-- Checking weather the patient's address has been updated 
+   SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
+```
 </details>
 
 <details>
@@ -415,14 +415,15 @@ SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
    based at one particular hospital - that could be used for posting information mail to
    all of one hospital’s registered patients </summary>
 
-\
+```sql
    SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, pa.address as Patient_address, 
-    do.name as Registered_doctor , ho.name as Hospital_based from Patients as pa \
-LEFT JOIN Doctors as do \
-ON pa.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id  \
-WHERE do.hospital_id = 20; 
+    do.name as Registered_doctor , ho.name as Hospital_based from Patients as pa 
+   LEFT JOIN Doctors as do 
+   ON pa.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id  
+   WHERE do.hospital_id = 20;
+```
 
 </details>
 
@@ -430,86 +431,86 @@ WHERE do.hospital_id = 20;
 <summary> Print a list of all doctors based at Teaching hospitals which were accredited between
    2015-2024 </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital,  ho.hospital_type as Hospital_type, ho.accreditation_year as Accreditation_year \
-FROM Doctors as do \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-WHERE ho.hospital_type = 'Teaching' \
-AND ho.accreditation_year BETWEEN 2015 AND 2024;
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital,  ho.hospital_type as Hospital_type, ho.accreditation_year as    Accreditation_year 
+   FROM Doctors as do 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   WHERE ho.hospital_type = 'Teaching' 
+   AND ho.accreditation_year BETWEEN 2015 AND 2024;
+ ```
 </details>
 
 <details>
 <summary> List all patients who may have a particular disease based on which medication they
    have been prescribed </summary>
 
-\
-SELECT pa.patient_id as Patirnt_ID, pa.name as Patient_name, di.name as Disease, me.name as Medication FROM Patients as pa \
-INNER JOIN Prescriptions as pr \
-ON pa.patient_id = pr.patient_id \
-LEFT JOIN Treatments as tr \
-ON pr.med_id = tr.med_id \
-LEFT JOIN Medications as me \
-ON tr.med_id = me.med_id \
-LEFT JOIN Diseases as di \
-ON tr.disease_id = di.disease_id \
-Where me.name = 'Cetirizine';
-
+```sql
+   SELECT pa.patient_id as Patirnt_ID, pa.name as Patient_name, di.name as Disease, me.name as Medication FROM Patients as pa \
+   INNER JOIN Prescriptions as pr 
+   ON pa.patient_id = pr.patient_id 
+   LEFT JOIN Treatments as tr 
+   ON pr.med_id = tr.med_id 
+   LEFT JOIN Medications as me 
+   ON tr.med_id = me.med_id 
+   LEFT JOIN Diseases as di 
+   ON tr.disease_id = di.disease_id 
+   WHERE me.name = 'Cetirizine';
+```
 </details>
 
 <details>
 <summary> List all doctors based at who specialize in a particular disease </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do \
-INNER JOIN Diseases as di \
-ON do.specialty_id = di.specialty_id \
-LEFT JOIN Specialties as sp \
-ON do.specialty_id = sp.specialty_id \
-WHERE di.name = 'Type 2 diabetes mellitus';
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do 
+   INNER JOIN Diseases as di 
+   ON do.specialty_id = di.specialty_id 
+   LEFT JOIN Specialties as sp 
+   ON do.specialty_id = sp.specialty_id 
+   WHERE di.name = 'Type 2 diabetes mellitus';
+```
 </details>
 
 <details>
 <summary> List all lab results for all patients over the age of 60 </summary>
 
-\
-SELECT re.result_id as Lab_result_ID, pa.name as Patient_name, TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) AS Age,
-    te.test_name as Test_name, re.result as Result, re.date as Reported_date \
-From Lab_results as re \
-INNER JOIN Patients as pa \
-ON re.patient_id = pa.patient_id \
-LEFT JOIN Lab_tests as te \
-ON re.test_id = te.test_id \
-WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
-
+```sql
+   SELECT re.result_id as Lab_result_ID, pa.name as Patient_name, TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) AS Age,
+    te.test_name as Test_name, re.result as Result, re.date as Reported_date 
+   FROM Lab_results as re 
+   INNER JOIN Patients as pa 
+   ON re.patient_id = pa.patient_id 
+   LEFT JOIN Lab_tests as te 
+   ON re.test_id = te.test_id 
+   WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
+```
 </details>
 
 <details>
 <summary> Print a list of all appointments for a given patient </summary>
 
-\
-SELECT ap.appoint_id as Appointment_ID, pa.name as Patient_name, ap.date as Appointment_date,
-    ap.time as Appointment_time \
-FROM Appointments as ap \
-INNER JOIN Patients as pa \
-ON ap.patient_id = pa.patient_id \
-WHERE pa.patient_id = 10;
-
+```sql
+   SELECT ap.appoint_id as Appointment_ID, pa.name as Patient_name, ap.date as Appointment_date,
+    ap.time as Appointment_time 
+   FROM Appointments as ap 
+   INNER JOIN Patients as pa 
+   ON ap.patient_id = pa.patient_id 
+   WHERE pa.patient_id = 10;
+```
 </details>
 
 <details>
 <summary> Print a list of all appointments for a given doctor </summary> 
 
-\
-SELECT ap.appoint_id as Appointment_ID, do.name as Doctor_name, ap.date as Appointment_date,
-    ap.time as Appointment_time \
-FROM Appointments as ap \
-INNER JOIN Doctors as do \
-ON ap.doctor_id = do.doctor_id \
-WHERE do.doctor_id = 20;
-
+```sql
+   SELECT ap.appoint_id as Appointment_ID, do.name as Doctor_name, ap.date as Appointment_date,
+    ap.time as Appointment_time 
+   FROM Appointments as ap 
+   INNER JOIN Doctors as do 
+   ON ap.doctor_id = do.doctor_id 
+   WHERE do.doctor_id = 20;
+```
 </details>
 
 <details>
@@ -518,92 +519,92 @@ WHERE do.doctor_id = 20;
     include only these 4 columns: the medication name, the name of doctor who
     prescribed it, the name of the patient, and the name of hospital </summary>
 
-\
-SELECT pr.prescript_id as Prescription_ID, me.name as Medication_name, do.name as Prescribed_doctor,
-    pa.name as Patient_name, ho.name as Hospital \
-FROM Prescriptions as pr \
-INNER JOIN Doctors as do \
-ON pr.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-INNER JOIN Patients as pa \
-ON pr.patient_id = pa.patient_id \
-LEFT JOIN Medications as me \
-ON pr.med_id = me.med_id \
-WHERE ho.hospital_id = 20 \
-ORDER BY me.name ASC;
-
+```sql
+   SELECT pr.prescript_id as Prescription_ID, me.name as Medication_name, do.name as Prescribed_doctor,
+    pa.name as Patient_name, ho.name as Hospital 
+   FROM Prescriptions as pr 
+   INNER JOIN Doctors as do 
+   ON pr.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   INNER JOIN Patients as pa 
+   ON pr.patient_id = pa.patient_id 
+   LEFT JOIN Medications as me 
+   ON pr.med_id = me.med_id 
+   WHERE ho.hospital_id = 20 
+   ORDER BY me.name ASC;
+```
 </details>
 
 <details>
 <summary> Print a list of all lab results from all hospitals that were accredited between 2013-
     2020 </summary>
 
-\
-SELECT re.result_id as Lab_result_ID, te.test_name as Test_name, re.result as Result, ho.name as Hospital,
-    ho.accreditation_year as Accreditation_year \
-From Lab_results as re \
-INNER JOIN Doctors as do \
-ON re.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-LEFT JOIN Lab_tests as te \
-ON re.test_id = te.test_id \
-WHERE ho.accreditation_year BETWEEN 2013 and 2020;
-
+```sql
+   SELECT re.result_id as Lab_result_ID, te.test_name as Test_name, re.result as Result, ho.name as Hospital,
+    ho.accreditation_year as Accreditation_year 
+   From Lab_results as re 
+   INNER JOIN Doctors as do 
+   ON re.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   LEFT JOIN Lab_tests as te 
+   ON re.test_id = te.test_id 
+   WHERE ho.accreditation_year BETWEEN 2013 and 2020;
+```
 </details>
 
 <details>
 <summary> Identify which doctor has made the most prescriptions </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, count(pr.prescript_id) as Number_of_prescriptions \
-FROM Prescriptions as pr \
-LEFT JOIN Doctors as do \
-ON pr.doctor_id = do.doctor_id \
-GROUP BY pr.doctor_id \
-ORDER BY count(pr.prescript_id) DESC \
-LIMIT 1;
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, count(pr.prescript_id) as Number_of_prescriptions 
+   FROM Prescriptions as pr 
+   LEFT JOIN Doctors as do 
+   ON pr.doctor_id = do.doctor_id 
+   GROUP BY pr.doctor_id 
+   ORDER BY count(pr.prescript_id) DESC 
+   LIMIT 1;
+```
 </details>
 
 <details>
 <summary> Print a list of all doctors at the hospital with biggest size (number of beds) </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital, ho.number_of_beds as number_of_beds \
-FROM Doctors as do \
-INNER JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital, ho.number_of_beds as number_of_beds 
+   FROM Doctors as do 
+   INNER JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
+```
 </details>
 
 <details>
 <summary> A list of all hospital names which were accredited prior to 2015 and do have
     Emergency Service facilities </summary>
 
-\
-SELECT hospital_id as Hospital_ID, `name` as Hospital_name, accreditation_year as Accreditation_year,
-    emergency_services as Emergency_service \
-FROM Hospitals \
-WHERE accreditation_year < 2015 AND emergency_services = TRUE;
-
+```sql
+   SELECT hospital_id as Hospital_ID, `name` as Hospital_name, accreditation_year as Accreditation_year,
+    emergency_services as Emergency_service 
+   FROM Hospitals 
+   WHERE accreditation_year < 2015 AND emergency_services = TRUE;
+```
 </details>
 
 <details>
 <summary> A list of patients registered with doctors who are based at hospital with <400 beds </summary>
 
-\
-SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, do.name as Doctor_name, ho.name as Hospital,
-    ho.number_of_beds as Number_of_beds \
-FROM Patients as pa \
-INNER JOIN Doctors as do \
-ON pa.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-WHERE ho.number_of_beds < 400;
-
+```sql
+   SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, do.name as Doctor_name, ho.name as Hospital,
+    ho.number_of_beds as Number_of_beds 
+   FROM Patients as pa 
+   INNER JOIN Doctors as do 
+   ON pa.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   WHERE ho.number_of_beds < 400;
+```
 </details>
 
 ## Project Files
