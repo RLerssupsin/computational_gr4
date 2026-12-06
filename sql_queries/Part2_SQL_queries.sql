@@ -30,8 +30,7 @@ WHERE patient_id = 10;
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 
 -- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id 20
--- that could be used for posting information mail to
-all of one hospital’s registered patients.
+-- that could be used for posting information mail to all of one hospital’s registered patients.
 SELECT pt.patient_id, pt.name as patient_name, pt.address as patient_address, 
     doc.name as registered_doctor ,hosp.hospital_id, hosp.name as hospital_based 
 FROM Patients as pt 
