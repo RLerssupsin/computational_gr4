@@ -22,9 +22,9 @@ Call selecting_doctor();
 -- Checking weather the patient has been added
 SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
 
--- 2.Modify address of patient_id 10 to '24 Willowmere Lane, Exeter'
+-- 2.Modify address of patient_id 10 to '24 Willowmere Lane, Exeter, EX4 7DP'
 UPDATE Patients
-SET address = '24 Willowmere Lane, Exeter'
+SET address = '24 Willowmere Lane, Exeter, EX4 7DP'
 WHERE patient_id = 10;
 -- Checking weather the patient's address has been updated
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
