@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Database</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f7fa;
+      color: #003c3c;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #003c3c;
+      color: white;
+    }
+    .header-inner {
+      max-width: 72rem;
+      margin: auto;
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav a {
+      padding: .35rem .6rem;
+      color: inherit;
+    }
+    nav a:hover, nav a:focus-visible { background: #345959; }
+    main { max-width: 68rem; margin: auto; padding: 1rem; }
+    section {
+      scroll-margin-top: 7rem;
+      background: white;
+      border: 1px solid #d5e0e7;
+      border-radius: .6rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      margin-block: 1rem;
+    }
+    h1, h2 { line-height: 1.2; margin-top: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+    .page-banner { width: 100%; }
+    #github {
+    background: #003c3c;
+    color: white;
+    }
+
+    #github h2 a {
+    color: inherit;
+    text-decoration: underline;
+    }
+    
+    .github-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    }
+
+    .github-button {
+    display: grid;
+    }
+
+    .github-button img {
+    grid-area: 1 / 1;
+    width: 100%;
+    }
+
+    .github-button .button-hover {
+    opacity: 0;
+    }
+
+    .github-button:is(:hover, :focus-visible) img:first-child {
+    opacity: 0;
+    }
+
+    .github-button:is(:hover, :focus-visible) .button-hover {
+    opacity: 1;
+    }
+
+    .github-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+    }
+
+    figure { margin: 0; }
+    figcaption { margin-top: .75rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .45rem; border-bottom: 1px solid #d5e0e7; }
+    footer { text-align: center; padding: 1rem; }
+
+    #members {
+    text-align: center;
+    background-color: #003c3c;
+    color: white;
+    text-align: center;
+    }
+
+    #members ul {
+    list-style-position: inside;
+    padding-inline-start: 0;
+    }
+
+    #members a {
+    color: white;
+    text-decoration: underline;
+    }
+    @media (max-width: 48rem) {
+      .header-inner { display: block; }
+      nav { margin-top: .25rem; }
+
+      .github-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Visible page header. Each href matches a section ID below. -->
+  <header>
+    <div class="header-inner">
+      <strong>HPDM172 Project Group 4</strong>
+      <nav aria-label="Jump to a section">
+        <a href="#overview">Overview</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#database-structure">ERD</a>
+        <a href="#tables">Tables</a>
+        <a href="#github">GitHub Repository</a>
+        <a href="#members">Group Members</a>
+      </nav>
+    </div>
+  </header>
+
+  <img class="page-banner" src="./images/banner.png" alt="">
+
+  <main>
+    <section id="overview">
+      <h1>Project Overview</h1>
+      <h2>Project title: hospital_db</h2>
+      <p>This Computational Skills project entails the development of a relational hospital database built in MySQL. The database is designed 
+        to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential 
+        information surrounding them. The project also ran SQL queries to investigate table relationships and functionality.</p>
+
+      <p>The project aims to demonstrate the use of SQL in designing a structured database, establishing relationships between entities, 
+      efficient retrieval process and properly managing healthcare records all in one public repository on GitHub by the various group members.</p>
+    </section>
+
+    <section id="objectives">
+      <h2>Objectives</h2>
+      <ul>
+        <li>Plan an Entity Relationship Diagram (ERD) to show how the tables connect and to visualise the overall database(hospital_db).</li>
+        <li>Create tables for hospitals, doctors, patients,specialties, medications, prescriptions, diseases, treatments, appointments, lab tests and lab results.</li>
+        <li>Fill the tables with realistic AI generated data: 40 hospitals, 100 doctors, 600 patients, 30 medications and 500 prescriptions from the past two years</li>
+        <li>Link the tables with primary and foreign keys, so each doctor works at one hospital and each patient is registered with one doctor</li>
+        <li>Connect all the tables into one database</li>
+        <li>Write SQL queries that explore the finished database and answer the questions in the brief</li>
+        <li>Export the finished database as a .sql file with mysqldump</li>
+        <li>Work as a team through a shared GitHub repository, using branches and pull requests to add our tables, queries and README</li>
+      </ul>
+    </section>
+
+    <section id="database-structure">
+      <h2>Database structure</h2>
+      <!-- Export your ERD as erd.png and put it beside index.html. -->
+      <figure>
+        <img src="./project_plan/ERD/ERD.png" alt="Entity–relationship diagram for the outpatient database">
+        <figcaption>Entity–relationship diagram (ERD) showing the tables and how they are linked.</figcaption>
+      </figure>
+    </section>
+
+    <section id="tables">
+      <h2>Table details</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Table</th><th scope="col">What it stores</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Hospitals</th><td>Hospital details</td></tr>
+          <tr><th scope="row">Doctors</th><td>Doctors and where they work</td></tr>
+          <tr><th scope="row">Patients</th><td>Patients and their doctor</td></tr>
+          <tr><th scope="row">Medications</th><td>Medication names</td></tr>
+          <tr><th scope="row">Prescriptions</th><td>Medications prescribed to patients</td></tr>
+          <tr><th scope="row">Specialties</th><td>Medical specialties</td></tr>
+          <tr><th scope="row">Diseases</th><td>Diseases, their specialty and treatment options</td></tr>
+          <tr><th scope="row">Treatments</th><td>Which medications treat which diseases</td></tr>
+          <tr><th scope="row">Appointments</th><td>Scheduled appointments</td></tr>
+          <tr><th scope="row">Lab_tests</th><td>Types of lab test</td></tr>
+          <tr><th scope="row">Lab_results</th><td>Lab test results</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="github">
+   <h2>GitHub repository:
+    <a href="https://github.com/RLerssupsin/computational_gr4"
+       target="_blank" rel="noopener">computational_gr4</a>
+   </h2>
+
+  <div class="github-buttons">
+    <a class="github-button" href="https://github.com/RLerssupsin/computational_gr4/blob/main/README.md" target="_blank">
+      <img src="./images/readme1.png" alt="README">
+      <img class="button-hover" src="./images/readme2.png" alt="">
+    </a>
+
+    <a class="github-button" href="https://github.com/RLerssupsin/computational_gr4/tree/main/codes" target="_blank">
+      <img src="./images/codes1.png" alt="Database setup codes">
+      <img class="button-hover" src="./images/codes2.png" alt="">
+    </a>
+
+    <a class="github-button" href="https://github.com/RLerssupsin/computational_gr4/tree/main/database" target="_blank">
+      <img src="./images/database1.png" alt="SQL database">
+      <img class="button-hover" src="./images/database2.png" alt="">
+    </a>
+
+    <a class="github-button" href="https://github.com/RLerssupsin/computational_gr4/tree/main/sql_queries" target="_blank">
+      <img src="./images/queries1.png" alt="SQL queries">
+      <img class="button-hover" src="./images/queries2.png" alt="">
+    </a>
+  </div>
+</section>
+
+    <section id="members">
+      <h2>Group members</h2>
+      <p>Computational Skills · Group 4</p>
+      <!-- Replace this list item with one entry per group member. -->
+      <ul>
+        <li><a href="https://github.com/Najeebahh" target="_blank" rel="noopener">Hanafi Najeebah</a></li>
+        <li><a href="https://github.com/n-attj" target="_blank" rel="noopener">Jaroenphol Nuttaporn</a></li>
+        <li><a href="https://github.com/RLerssupsin" target="_blank" rel="noopener">Rushanai Lerssupsin</a></li>
+        <li><a href="https://github.com/FarahSalem-coder" target="_blank" rel="noopener">Farah Salem</a></li>
+        <li><a href="https://github.com/tabbywalker" target="_blank" rel="noopener">Walker Tabitha</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>HPDM172 Computational Skills for Health and Life Sciences · MSc Health Data Science · University of Exeter</p>
+  </footer>
+</body>
+</html>

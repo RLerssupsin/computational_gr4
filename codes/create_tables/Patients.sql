@@ -1,17 +1,17 @@
 USE hospital_db;
 
-DROP TABLE IF EXISTS Patients;
-
+-- 1.Create Patients table
 CREATE TABLE Patients (
     patient_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name       VARCHAR(100),
-    DOB        DATE,
-    address    VARCHAR(200),
+    name       VARCHAR(100) NULL,
+    DOB        DATE NULL,
+    address    VARCHAR(200)NULL,
     doctor_id  INT UNSIGNED NULL,
     CONSTRAINT fk_patients_doctor
         FOREIGN KEY (doctor_id) REFERENCES Doctors(doctor_id)
 );
 
+-- 2.Insert 600 patients's name, DOB and address
 INSERT INTO Patients (name, DOB, address) VALUES
 ('Morag Paterson', '1989-09-24', '21 Thornton Road, London, N15 9ER'),
 ('Ioana Zielinska', '1943-08-17', '60 Moorland Road, Manchester, M3 4ND'),
@@ -616,3 +616,40 @@ INSERT INTO Patients (name, DOB, address) VALUES
 ('Kirsty Stewart', '1978-06-11', '115 Park Avenue, Aberdeen, AB12 3PP'),
 ('Marek Popescu', '1991-05-05', '133 Windsor Gardens, Reading, RG5 4DX'),
 ('Emeka Boateng', '1976-04-28', '47 High Street, Nottingham, NG6 2EL');
+
+
+-- Create precedure to select doctor and assging patient to selected doctor
+-- By selecting the doctor who currently has the fewest patients. If several doctors are tied, randomly select one of them. 
+-- Update the patient’s doctor_id, then repeat for the next patient.
+-- This keeps the number of patients per doctor roughly equal. 
+-- The procedure can also be called when a new patient is added.
+DELIMITER //
+
+CREATE PROCEDURE selecting_doctor()
+BEGIN
+    WHILE EXISTS (SELECT 1 FROM Patients WHERE doctor_id IS NULL)
+          AND EXISTS (SELECT 1 FROM Doctors) DO
+
+        UPDATE Patients
+        SET doctor_id = (
+            SELECT chosen.doctor_id
+            FROM (
+                SELECT d.doctor_id
+                FROM Doctors AS d
+                LEFT JOIN Patients AS p
+                    ON d.doctor_id = p.doctor_id
+                GROUP BY d.doctor_id
+                ORDER BY COUNT(p.patient_id), RAND()
+                LIMIT 1
+            ) AS chosen
+        )
+        WHERE doctor_id IS NULL
+        ORDER BY RAND()
+        LIMIT 1;
+
+    END WHILE;
+END //
+
+DELIMITER ;
+
+CALL selecting_doctor();
