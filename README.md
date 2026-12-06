@@ -551,7 +551,20 @@ ON re.test_id = te.test_id \
 WHERE ho.accreditation_year BETWEEN 2013 and 2020;
 
 </details>
-17. Identify which doctor has made the most prescriptions
+
+<details>
+<summary> Identify which doctor has made the most prescriptions </summary>
+
+\
+SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, count(pr.prescript_id) as Number_of_prescriptions \
+FROM Prescriptions as pr \
+LEFT JOIN Doctors as do \
+ON pr.doctor_id = do.doctor_id \
+GROUP BY pr.doctor_id \
+ORDER BY count(pr.prescript_id) DESC \
+LIMIT 1;
+
+</details>
 18. Print a list of all doctors at the hospital with biggest size (number of beds)
 19. A list of all hospital names which were accredited prior to 2015 and do have
     Emergency Service facilities
