@@ -421,7 +421,7 @@ You should then see an output similar to the following:
       SELECT  'Oliver Bennett',
               '1987-09-16',
               '24 Willowmere Lane, Exeter, EX4 7DP'
-              ;
+      ;
       Call selecting_doctor();
 ```        
 Checking weather the patient has been added
