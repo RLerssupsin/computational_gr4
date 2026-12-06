@@ -31,7 +31,8 @@
    - SQL Features
    - Database Setup and How to use it
    - Queries and Functionality
-   - Project Files and Folders
+   - Project Files
+     
 ## Project Overview
 
 This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. Example SQL queries that return filters in the database for hospitals by accreditation date, bed count etc and updating data like patients records e.g. adding a patient and changing a patient's address are also included. 
