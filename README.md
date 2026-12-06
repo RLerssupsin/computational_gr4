@@ -413,8 +413,7 @@ You should then see an output similar to the following:
 </details>
 
 <details>
-<summary> Add a new customer to the database, including being registered with one of the
-   doctors </summary>
+<summary> Adding new patient Oliver Bennett into patients table </summary>
 
 ```sql
       INSERT INTO Patients (name, DOB, address)
@@ -431,7 +430,7 @@ Checking weather the patient has been added
   </details>
   
 <details>
- <summary> Modify address details of an existing customer </summary>
+ <summary> Modify address of patient_id 10 to '24 Willowmere Lane, Exeter' </summary>
 
 ```sql
       UPDATE Patients
@@ -445,9 +444,7 @@ Checking weather the patient's address has been updated
 </details>
 
 <details>
-<summary> Print a list of all patient names and addresses for patients registered to doctors
-   based at one particular hospital - that could be used for posting information mail to
-   all of one hospital’s registered patients </summary>
+<summary> Print list of all patients's posting information mail registered to doctors based at hospital_id 20 </summary>
 
 ```sql
       SELECT pt.patient_id, pt.name as patient_name, pt.address as patient_address, 
@@ -478,8 +475,7 @@ Checking weather the patient's address has been updated
 </details>
 
 <details>
-<summary> List all patients who may have a particular disease based on which medication they
-   have been prescribed </summary>
+<summary> List all patients who may have a particular disease based on they have been prescribed 'Cetirizine' </summary>
 
 ```sql
       SELECT pt.patient_id, pt.name as patient_name, dis.name as Disease, med.name as medication 
@@ -497,7 +493,7 @@ Checking weather the patient's address has been updated
 </details>
 
 <details>
-<summary> List all doctors based at who specialize in a particular disease </summary>
+<summary> List all doctors based at who specialize in Acute otitis media </summary>
 
 ```sql
       SELECT doc.doctor_id, doc.name as doctor_name, spec.name as specialty, dis.name as disease 
