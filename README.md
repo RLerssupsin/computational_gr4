@@ -329,7 +329,7 @@ You should then see an output similar to the following:
 
    <img width="468" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
 
-## Let’s test how the tables work with a variety of SQL queries!
+Let’s test how the tables work with a variety of SQL queries!
 
 </details>
  
