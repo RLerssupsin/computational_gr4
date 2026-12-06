@@ -98,8 +98,10 @@ The project demonstrates the use of SQL for:
 ## Database Setup and How to Use it
 
 <details>
-<summary> Clone the computational_gr4 repository to the Ubuntu server </summary>
-
+<summary> hospital_db setup </summary>
+ 
+  
+Clone the computational_gr4 repository to the Ubuntu server
   1. Connect to the Ubuntu server 
      - Open the terminal 
      - Navigate to \
