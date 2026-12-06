@@ -380,7 +380,7 @@ SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as M
 </details>
 
 <details>
-<summary>Add a new customer to the database, including being registered with one of the
+<summary> Add a new customer to the database, including being registered with one of the
    doctors </summary>
 
   \
@@ -440,7 +440,7 @@ AND ho.accreditation_year BETWEEN 2015 AND 2024;
 </details>
 
 <details>
-<summary>List all patients who may have a particular disease based on which medication they
+<summary> List all patients who may have a particular disease based on which medication they
    have been prescribed </summary>
 
 \
@@ -458,7 +458,7 @@ Where me.name = 'Cetirizine';
 </details>
 
 <details>
-<summary>List all doctors based at who specialize in a particular disease </summary>
+<summary> List all doctors based at who specialize in a particular disease </summary>
 
 \
 SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do \
@@ -565,7 +565,18 @@ ORDER BY count(pr.prescript_id) DESC \
 LIMIT 1;
 
 </details>
-18. Print a list of all doctors at the hospital with biggest size (number of beds)
+
+<details>
+<summary> Print a list of all doctors at the hospital with biggest size (number of beds) </summary>
+
+\
+SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital, ho.number_of_beds as number_of_beds \
+FROM Doctors as do \
+INNER JOIN Hospitals as ho \
+ON do.hospital_id = ho.hospital_id \
+WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
+
+</details>
 19. A list of all hospital names which were accredited prior to 2015 and do have
     Emergency Service facilities
 20. A list of patients registered with doctors who are based at hospital with <400 beds
