@@ -332,6 +332,7 @@ The project demonstrates the use of SQL for:
        INNER JOIN Hospitals as ho \
        ON do.hospital_id = ho.hospital_id \
        WHERE do.hospital_id = 4; 
+       
 </details>
 
 <details>
@@ -345,6 +346,7 @@ SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
         WHERE pa.patient_id = 141 \
         ORDER BY date \
         ASC;
+        
 </details>
 
 <details>
@@ -374,6 +376,7 @@ SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as M
       ON pr.doctor_id = do.doctor_id \
       ORDER BY pa.name \
       ASC;
+      
 </details>
 
 <details>
@@ -390,6 +393,7 @@ Call selecting_doctor();       \
 \
 -- Checking if the patient has been added \
 SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';  
+
   </details>
   
 <details>
@@ -402,6 +406,7 @@ WHERE patient_id = 10; \
 \
 -- Checking weather the patient's address has been updated \
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
+
 </details>
 
 <details>
@@ -417,6 +422,7 @@ ON pa.doctor_id = do.doctor_id \
 LEFT JOIN Hospitals as ho \
 ON do.hospital_id = ho.hospital_id  \
 WHERE do.hospital_id = 20; 
+
 </details>
 
 <details>
@@ -430,6 +436,7 @@ LEFT JOIN Hospitals as ho \
 ON do.hospital_id = ho.hospital_id \
 WHERE ho.hospital_type = 'Teaching' \
 AND ho.accreditation_year BETWEEN 2015 AND 2024;
+
 </details>
 
 <details>
@@ -447,8 +454,21 @@ ON tr.med_id = me.med_id \
 LEFT JOIN Diseases as di \
 ON tr.disease_id = di.disease_id \
 Where me.name = 'Cetirizine';
+
 </details>
-11. List all doctors based at who specialize in a particular disease
+
+<details>
+<summary>List all doctors based at who specialize in a particular disease </summary>
+
+\
+SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do \
+INNER JOIN Diseases as di \
+ON do.specialty_id = di.specialty_id \
+LEFT JOIN Specialties as sp \
+ON do.specialty_id = sp.specialty_id \
+WHERE di.name = 'Type 2 diabetes mellitus';
+
+</details>
 12. List all lab results for all patients over the age of 60.
 13. Print a list of all appointments for a given patient
 14. Print a list of all appointments for a given doctor
