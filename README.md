@@ -9,15 +9,15 @@
 ---
 >The group project part of the Computational_skills module in MSc Health Data Science, University of Exeter
 
-<details>
+<details open>
 <summary> Group members </summary>
 
 | No.  | Name                    |    Program                          | Student ID |
 |-----:|-------------------------|-------------------------------------|-|
 |     1|Hanafi Najeebah          |MSc Health Data Science              |760088245 |
 |     2|Jaroenphol Nuttaporn     |MSc Health Data Science              | |
-|     3|Rushanai Lerssupsin      |Genomic Medicine (Data Science)      | |
-|     4|Salem Farah Salem        |Genomic Medicine (Data Science)      |760058716 |
+|     3|Rushanai Lerssupsin      |Genomic Medicine (Data Science)      |720096903 |
+|     4|Farah Salem        |Genomic Medicine (Data Science)      |760058716 |
 |     5|Walker Tabitha           |MSc Health Data Science              | |
 
 </details>
@@ -98,7 +98,7 @@ The project demonstrates the use of SQL for:
 ## Database Setup and How to Use it
 
 <details>
-<summary> hospital_db setup </summary>
+<summary> hospital_db Setup Guide </summary>
  
 \
 Clone the computational_gr4 repository to the Ubuntu server
