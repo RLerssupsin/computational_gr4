@@ -7,7 +7,7 @@
 # Project Title: hospital_db
 
 ---
->The group project part of the Computational_skills module in MSc Health Data Science, University of Exeter
+>This group project is part of the Computational Skills for Health and Life Sciences module on the MSc Health Data Science programme at the University of Exeter.
 
 <details open>
 <summary> Group members </summary>
