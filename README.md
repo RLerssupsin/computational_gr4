@@ -7,7 +7,7 @@
 # Project Title: hospital_db
 
 ---
->The group project part of Computational_skill module in MSc Health Data Science, University of Exeter
+>The group project part of the Computational_skills module in MSc Health Data Science, University of Exeter
 
 <details>
 <summary> Group members </summary>
@@ -615,7 +615,7 @@ Call selecting_doctor();
 <img width="500" height="800" alt="image" src="https://github.com/user-attachments/assets/52e41688-740a-4b6f-b9dd-e533af6dcb3a" />
  
 \
-The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The project plan folder  The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
+The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The project plan folder contains separate folders holding the ERD, the flowchart, the GitHub folder tree, task division flow and the version control flow. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
 
 
 
