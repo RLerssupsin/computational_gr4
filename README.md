@@ -399,9 +399,20 @@ WHERE patient_id = 10; \
 -- Checking weather the patient's address has been updated \
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 </details>
-8. Print a list of all patient names and addresses for patients registered to doctors
+<details>
+<summary> Print a list of all patient names and addresses for patients registered to doctors
    based at one particular hospital - that could be used for posting information mail to
-   all of one hospital’s registered patients
+   all of one hospital’s registered patients </summary>
+
+\
+   SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, pa.address as Patient_address, 
+    do.name as Registered_doctor , ho.name as Hospital_based from Patients as pa \
+LEFT JOIN Doctors as do \
+ON pa.doctor_id = do.doctor_id \
+LEFT JOIN Hospitals as ho \
+ON do.hospital_id = ho.hospital_id  \
+WHERE do.hospital_id = 20; 
+</details>
 9. Print a list of all doctors based at Teaching hospitals which were accredited between
    2015-2024
 10. List all patients who may have a particular disease based on which medication they
