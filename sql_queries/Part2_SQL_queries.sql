@@ -30,6 +30,8 @@ WHERE patient_id = 10;
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 
 -- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id 20
+-- that could be used for posting information mail to
+all of one hospital’s registered patients.
 SELECT pt.patient_id, pt.name as patient_name, pt.address as patient_address, 
     doc.name as registered_doctor ,hosp.hospital_id, hosp.name as hospital_based 
 FROM Patients as pt 
@@ -98,11 +100,9 @@ INNER JOIN Doctors as doc
 ON appt.doctor_id = doc.doctor_id
 WHERE doc.doctor_id = 20;
 
---10.	Print all prescriptions made from a hospital_id 20, 
+--10.	Print all prescriptions made from a hospital_id 20 
 -- ordered alphabetically by the name of the medication being prescribed 
--- The output of this SQL query should include only these 4 columns: 
---the medication name, the name of doctor who prescribed it, 
---the name of the patient, and the name of hospital.
+-- The output of this SQL query will include 4 columns: medication_name, prescribed_doctor, patient_name, hospital_name
 
 SELECT med.name as medication_name, doc.name as prescribed_doctor,
     pt.name as patient_name, hosp.name as hospital_name
