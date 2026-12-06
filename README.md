@@ -104,41 +104,49 @@ The project demonstrates the use of SQL for:
 Clone the computational_gr4 repository to the Ubuntu server
   1. Connect to the Ubuntu server 
      - Open the terminal 
-     - Navigate to \
-            $ cd absolute/path/to/yourfile.pem 
-     - Use the following command to connect: \
-            $ ssh -X -I yourfile.pem ubuntu@your.IP.address 
+     - Navigate to
+       ```bash
+             cd absolute/path/to/yourfile.pem
+       ```
+     - Use the following command to connect:
+       ```bash
+             ssh -X -I yourfile.pem ubuntu@your.IP.address
+       ```
 2.	This guide assumes you have Git installed. Otherwise, see the Git website! 
-3.	Clone the computational_gr4 repository using the following Git command: 
-            $ git clone https://github.com/RLerssupsin/computational_gr4.git 
-
-4. You now have the computational_gr4 repository ready to use to create the hospital_db database.
+3.	Clone the computational_gr4 repository using the following Git command:
+       ```bash 
+             git clone https://github.com/RLerssupsin/computational_gr4.git
+       ```
+5. You now have the computational_gr4 repository ready to use to create the hospital_db database.
 
 **Connect to MySQL server**
-1.	Assuming you are now on the Ubuntu server, navigate to the computational_gr4 directory using the cd command: \
+1.	Assuming you are now on the Ubuntu server, navigate to the computational_gr4 directory using the cd command:
+       ```bash
             $ cd hpdm172/computational_gr4
-2.	Turn on local_infile to allow local files to be imported into the hds MySQL server using the following command: \
-
-             $ mysql -u hds -p -e "SET GLOBAL local_infile = ON; SHOW GLOBAL VARIABLES LIKE 'local_infile';"
-
+       ```
+3.	Turn on local_infile to allow local files to be imported into the hds MySQL server using the following command:
+       ```bash
+             mysql -u hds -p -e "SET GLOBAL local_infile = ON; SHOW GLOBAL VARIABLES LIKE 'local_infile';"
+       ```
              Password: hds_msc
   	
    You should see an output similar to the following:
  
-  <img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
   
 
 
 
-3.	Connect to the MySQL server and specify the computational_gr4 directory for loading local data using the following command: \
-         $ mysql -u hds -p --local-infile=0 \
+3.	Connect to the MySQL server and specify the computational_gr4 directory for loading local data using the following command:
+       ```bash
+             mysql -u hds -p --local-infile=0 \
   	--load-data-local-dir=/home/ubuntu/hpdm172/computational_gr4
+       ```
+             Password: hds_msc
 
-     Password: hds_msc
+5.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
-4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
-
-    <img width="538" height="250" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
+    <img width="538" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
 
 **Steps to create the database**
 
