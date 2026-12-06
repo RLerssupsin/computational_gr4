@@ -533,8 +533,24 @@ WHERE ho.hospital_id = 20 \
 ORDER BY me.name ASC;
 
 </details>
-16. Print a list of all lab results from all hospitals that were accredited between 2013-
-    2020
+
+<details>
+<summary> Print a list of all lab results from all hospitals that were accredited between 2013-
+    2020 </summary>
+
+\
+SELECT re.result_id as Lab_result_ID, te.test_name as Test_name, re.result as Result, ho.name as Hospital,
+    ho.accreditation_year as Accreditation_year \
+From Lab_results as re \
+INNER JOIN Doctors as do \
+ON re.doctor_id = do.doctor_id \
+LEFT JOIN Hospitals as ho \
+ON do.hospital_id = ho.hospital_id \
+LEFT JOIN Lab_tests as te \
+ON re.test_id = te.test_id \
+WHERE ho.accreditation_year BETWEEN 2013 and 2020;
+
+</details>
 17. Identify which doctor has made the most prescriptions
 18. Print a list of all doctors at the hospital with biggest size (number of beds)
 19. A list of all hospital names which were accredited prior to 2015 and do have
