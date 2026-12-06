@@ -7,10 +7,10 @@
 # Project Title: hospital_db
 
 ---
->The group project part of the Computational_skills module in MSc Health Data Science, University of Exeter
+>This group project is part of the Computational Skills for Health and Life Sciences module on the MSc Health Data Science programme at the University of Exeter.
 
 <details open>
-<summary> Group members </summary>
+<summary><h2> Group members</h2></summary>
 
 | No.  | Name                    |    Program                          | Student ID |
 |-----:|-------------------------|-------------------------------------|-|
@@ -31,7 +31,8 @@
    - SQL Features
    - Database Setup and How to use it
    - Queries and Functionality
-   - Project Files and Folders
+   - Project Files
+     
 ## Project Overview
 
 This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. Example SQL queries that return filters in the database for hospitals by accreditation date, bed count etc and updating data like patients records e.g. adding a patient and changing a patient's address are also included. 
@@ -98,7 +99,7 @@ The project demonstrates the use of SQL for:
 ## Database Setup and How to Use it
 
 <details>
-<summary> hospital_db Setup Guide </summary>
+<summary><h3> hospital_db Setup Guide </h3></summary>
  
 \
 Clone the computational_gr4 repository to the Ubuntu server
@@ -329,28 +330,29 @@ You should then see an output similar to the following:
 
    <img width="468" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
 
-## Let’s test how the tables work with a variety of SQL queries!
+Let’s test how the tables work with a variety of SQL queries!
 
 </details>
  
 
 ## Queries and Functionality
 
-<details>
+<details open>
 <summary>Table aliases used in the queries</summary>
 
-\
-•	hosp = Hospitals \
-•	doc = Doctors \
-•	pt = Patients \
-•	med = Medications \
-•	pres = Prescriptions \
-•	spec = Specialties \
-•	dis = Diseases \
-•	appt = Appointments \
-•	trt = Treatments \
-•	lt = Lab_tests \
-•	lr = Lab_results 
+| Aliases| Tables |
+|------|----------|
+|hosp | Hospitals |
+|doc | Doctors |
+|pt | Patients |
+|med | Medications |
+|pres | Prescriptions |
+|	spec | Specialties |
+|	dis |Diseases |
+|appt | Appointments|
+|trt |Treatments |
+|lt |Lab_tests |
+|lr |Lab_results |
 
 </details>
 
@@ -419,8 +421,7 @@ You should then see an output similar to the following:
       INSERT INTO Patients (name, DOB, address)
       SELECT  'Oliver Bennett',
               '1987-09-16',
-              '24 Willowmere Lane, Exeter, EX4 7DP'
-              ;
+              '24 Willowmere Lane, Exeter, EX4 7DP';
       Call selecting_doctor();
 ```        
 Checking weather the patient has been added
@@ -512,7 +513,7 @@ Checking weather the patient's address has been updated
 ```sql
       SELECT lr.result_id as lab_result_id, pt.name as patient_name, TIMESTAMPDIFF(YEAR, pt.DOB, CURDATE()) AS age,
           lt.test_name as test_name, lr.result as lab_result, lr.date as reported_date
-      From Lab_results as lr
+      FROM Lab_results as lr
       INNER JOIN Patients as pt
       ON lr.patient_id = pt.patient_id
       LEFT JOIN Lab_tests as lt
@@ -605,6 +606,7 @@ Checking weather the patient's address has been updated
 <summary> Print a list of all doctors at the hospital with biggest size (number of beds) </summary>
 
 ```sql
+      SELECT doc.doctor_id, doc.name as doctor_name, hosp.name as hospital, hosp.number_of_beds
       FROM Doctors as doc
       INNER JOIN Hospitals as hosp
       ON doc.hospital_id = hosp.hospital_id
@@ -639,7 +641,7 @@ Checking weather the patient's address has been updated
 ```
 </details>
 
-## Project Files and Folders
+## Project Files
 <img width="500" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/main/project_plan/github_folder_tree/github_folder_tree.png?raw=true" />
 
 \
