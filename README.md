@@ -346,6 +346,7 @@ SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
         ORDER BY date \
         ASC;
 </details>
+
 <details>
 <summary> Print a list of all prescriptions that a particular doctor has prescribed </summary> 
 
@@ -357,6 +358,7 @@ SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
        WHERE do.doctor_id = 25;
 
 </details>
+
 <details>
 
   <summary> Print a table showing all prescriptions ordered by patient name alphabetically </summary>
@@ -373,6 +375,7 @@ SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as M
       ORDER BY pa.name \
       ASC;
 </details>
+
 <details>
 <summary>Add a new customer to the database, including being registered with one of the
    doctors </summary>
@@ -388,6 +391,7 @@ Call selecting_doctor();       \
 -- Checking if the patient has been added \
 SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';  
   </details>
+  
 <details>
  <summary> Modify address details of an existing customer </summary>
 
@@ -399,6 +403,7 @@ WHERE patient_id = 10; \
 -- Checking weather the patient's address has been updated \
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 </details>
+
 <details>
 <summary> Print a list of all patient names and addresses for patients registered to doctors
    based at one particular hospital - that could be used for posting information mail to
@@ -413,6 +418,7 @@ LEFT JOIN Hospitals as ho \
 ON do.hospital_id = ho.hospital_id  \
 WHERE do.hospital_id = 20; 
 </details>
+
 <details>
 <summary> Print a list of all doctors based at Teaching hospitals which were accredited between
    2015-2024 </summary>
@@ -425,8 +431,23 @@ ON do.hospital_id = ho.hospital_id \
 WHERE ho.hospital_type = 'Teaching' \
 AND ho.accreditation_year BETWEEN 2015 AND 2024;
 </details>
-10. List all patients who may have a particular disease based on which medication they
-   have been prescribed
+
+<details>
+<summary>List all patients who may have a particular disease based on which medication they
+   have been prescribed </summary>
+
+\
+SELECT pa.patient_id as Patirnt_ID, pa.name as Patient_name, di.name as Disease, me.name as Medication FROM Patients as pa \
+INNER JOIN Prescriptions as pr \
+ON pa.patient_id = pr.patient_id \
+LEFT JOIN Treatments as tr \
+ON pr.med_id = tr.med_id \
+LEFT JOIN Medications as me \
+ON tr.med_id = me.med_id \
+LEFT JOIN Diseases as di \
+ON tr.disease_id = di.disease_id \
+Where me.name = 'Cetirizine';
+</details>
 11. List all doctors based at who specialize in a particular disease
 12. List all lab results for all patients over the age of 60.
 13. Print a list of all appointments for a given patient
