@@ -327,8 +327,11 @@ The project demonstrates the use of SQL for:
 <summary> Print a list of all doctors from a particular hospital </summary>
 
    \
-   
-
+   SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name \
+       FROM Doctors as do \
+       INNER JOIN Hospitals as ho \
+       ON do.hospital_id = ho.hospital_id \
+       WHERE do.hospital_id = 4; 
 </details>
 
 <details>
