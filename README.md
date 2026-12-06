@@ -513,7 +513,7 @@ Checking weather the patient's address has been updated
 ```sql
       SELECT lr.result_id as lab_result_id, pt.name as patient_name, TIMESTAMPDIFF(YEAR, pt.DOB, CURDATE()) AS age,
           lt.test_name as test_name, lr.result as lab_result, lr.date as reported_date
-      From Lab_results as lr
+      FROM Lab_results as lr
       INNER JOIN Patients as pt
       ON lr.patient_id = pt.patient_id
       LEFT JOIN Lab_tests as lt
