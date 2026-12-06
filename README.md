@@ -159,9 +159,9 @@ You should then see an output similar to the following:
    <img width="468" alt="image" src="https://github.com/user-attachments/assets/d6197898-d5b8-4025-a231-86e728a8d948" />
 
    Check whether the database has been created using the following command:
-```sql
-   SHOW DATABASES;
-```
+    ```sql
+         SHOW DATABASES;
+    ```
    You should then see hospital_db in the list.
 
    <img width="184" alt="image" src="https://github.com/user-attachments/assets/7c2465c6-5013-46e4-a135-4be6a68da2d3" />
@@ -227,8 +227,8 @@ You should then see an output similar to the following:
     ```  
     - Check the data in the table. 
     ```sql
-       SELECT * FROM Prescriptions 
-       ORDER BY RAND() LIMIT 20;
+         SELECT * FROM Prescriptions 
+         ORDER BY RAND() LIMIT 20;
     ```
 7.	Create the Specialties lookup table
 
@@ -253,89 +253,85 @@ You should then see an output similar to the following:
 9.	Link doctors to diseases through their specialties
 
     - Add a specialty_id column to the Doctors table. Then randomly select 50 doctors and assign each a random specialty_id from the Specialties table.
-      
+    ```sql  
          SOURCE codes/create_tables/Doctor_specialty_id.sql 
-      
-      
+    ```        
     - Check which doctors have been assigned a specialty_id.
-     ```sql
+    ```sql
          SELECT name, specialty_id 
          FROM Doctors 
          WHERE specialty_id IS NOT NULL;
-      ```
+    ```
 10.	Create the Treatments junction table
 
     - Create the Treatments table and populate it with disease_id values from the Diseases table and med_id values from the Medications table. Use    FIND_IN_SET to match each medication name against the comma-separated list in the treatment_guide column of the Diseases table.
-
-        SOURCE codes/create_tables/Treatments.sql
-      
+    ```sql
+          SOURCE codes/create_tables/Treatments.sql
+    ```      
     - Check the data in the table.
     ```sql
-        SELECT * from Treatments;
+          SELECT * from Treatments;
     ```
 11.	Create the Appointments table
 
     - Create the table and insert 600 appointments records.
-
+    ```sql
          SOURCE codes/create_tables/Appointments.sql
-
+    ```
     - Check the data in the table.
-  ```sql
-        SELECT * FROM Appointments 
-        ORDER BY RAND() 
-        LIMIT 20;
-  ```
+    ```sql
+          SELECT * FROM Appointments 
+          ORDER BY RAND() 
+          LIMIT 20;
+    ```
 12.	Create the Lab_tests table
 
     - Create the table and insert 30 lab tests records.
-
+    ```sql
          SOURCE codes/create_tables/Lab_tests.sql
-
+    ```
     - Check the data in the table.
     ```sql
-        SELECT * FROM Lab_tests;
+          SELECT * FROM Lab_tests;
     ```
 
 13.	Create the Lab_results table
 
     - Create the table and insert 100 lab results.
-
+    ```sql
          SOURCE codes/create_tables/Lab_results.sql
-
+    ```
     - Check the data in the table.
     ```sql
          SELECT * FROM Lab_results 
          ORDER BY RAND() 
          LIMIT 20;
-      ```
+    ```
 **Congratulations! You’ve created the hospital_db database.**
 
- 
    Now let’s check which tables we have.
    
    ```sql
-      SHOW TABLES;
+         SHOW TABLES;
    ```
  
   You should see the following output.
 
-   <img width="580" height="250" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
+   <img width="580" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
 
   
   Then check which stored procedures are available to call.
    ```sql
-
-     SHOW PROCEDURE STATUS WHERE Db = DATABASE();
+         SHOW PROCEDURE STATUS WHERE Db = DATABASE();
    ```
  
   You should see one stored procedure named selecting_doctor.
 
-   <img width="468" height="220" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
+   <img width="468" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
 
+## Let’s test how the tables work with a variety of SQL queries!
 
 </details>
-
-**Let’s test how the tables work with a variety of SQL queries!**
  
 
 ## Queries and Functionality
