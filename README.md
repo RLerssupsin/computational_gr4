@@ -111,7 +111,7 @@ The project demonstrates the use of SQL for:
        ```
      - Use the following command to connect:
        ```bash
-             ssh -X -I yourfile.pem ubuntu@your.IP.address
+             ssh -X -i yourfile.pem ubuntu@your.IP.address
        ```
 2.	This guide assumes you have Git installed. Otherwise, see the Git website! 
 3.	Clone the computational_gr4 repository using the following Git command:
