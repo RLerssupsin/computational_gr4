@@ -17,7 +17,7 @@
 |     1|Hanafi Najeebah          |MSc Health Data Science              |760088245 |
 |     2|Jaroenphol Nuttaporn     |MSc Health Data Science              | |
 |     3|Rushanai Lerssupsin      |Genomic Medicine (Data Science)      |720096903 |
-|     4|Farah Salem        |Genomic Medicine (Data Science)      |760058716 |
+|     4|Farah Salem              |Genomic Medicine (Data Science)      |760058716 |
 |     5|Walker Tabitha           |MSc Health Data Science              | |
 
 </details>
@@ -122,7 +122,7 @@ Clone the computational_gr4 repository to the Ubuntu server
 **Connect to MySQL server**
 1.	Assuming you are now on the Ubuntu server, navigate to the computational_gr4 directory using the cd command:
        ```bash
-            $ cd hpdm172/computational_gr4
+             cd hpdm172/computational_gr4
        ```
 3.	Turn on local_infile to allow local files to be imported into the hds MySQL server using the following command:
        ```bash
