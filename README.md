@@ -510,10 +510,29 @@ ON ap.doctor_id = do.doctor_id \
 WHERE do.doctor_id = 20;
 
 </details>
-15. Print all prescriptions made from a particular hospital ordered alphabetically by the
+
+<details>
+<summary> Print all prescriptions made from a particular hospital ordered alphabetically by the
     name of the medication being prescribed - The output of this SQL query should
     include only these 4 columns: the medication name, the name of doctor who
-    prescribed it, the name of the patient, and the name of hospital
+    prescribed it, the name of the patient, and the name of hospital </summary>
+
+\
+SELECT pr.prescript_id as Prescription_ID, me.name as Medication_name, do.name as Prescribed_doctor,
+    pa.name as Patient_name, ho.name as Hospital \
+FROM Prescriptions as pr \
+INNER JOIN Doctors as do \
+ON pr.doctor_id = do.doctor_id \
+LEFT JOIN Hospitals as ho \
+ON do.hospital_id = ho.hospital_id \
+INNER JOIN Patients as pa \
+ON pr.patient_id = pa.patient_id \
+LEFT JOIN Medications as me \
+ON pr.med_id = me.med_id \
+WHERE ho.hospital_id = 20 \
+ORDER BY me.name ASC;
+
+</details>
 16. Print a list of all lab results from all hospitals that were accredited between 2013-
     2020
 17. Identify which doctor has made the most prescriptions
