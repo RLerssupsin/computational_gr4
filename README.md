@@ -7,14 +7,14 @@
 # Project Title: hospital_db
 
 ---
->The group project part of Computational_skill module in MSc Health Data Science, University of Exeter
+>The group project part of the Computational_skills module in MSc Health Data Science, University of Exeter
 
 <details>
 <summary> Group members </summary>
 
 | No.  | Name                    |    Program                          | Student ID |
 |-----:|-------------------------|-------------------------------------|-|
-|     1|Hanafi Najeebah          |MSc Health Data Science              | |760088245
+|     1|Hanafi Najeebah          |MSc Health Data Science              |760088245 |
 |     2|Jaroenphol Nuttaporn     |MSc Health Data Science              | |
 |     3|Rushanai Lerssupsin      |Genomic Medicine (Data Science)      | |
 |     4|Salem Farah Salem        |Genomic Medicine (Data Science)      | |
@@ -34,9 +34,9 @@
    - Project Files
 ## Project Overview
 
-This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. SQL queries that return filters such as searching the database for hospitals by accreditation date, bed count etc and updating data e.g. adding a patient and changing an address are also included. 
+This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. Example SQL queries that return filters in the database for hospitals by accreditation date, bed count etc and updating data like patients records e.g. adding a patient and changing a patient's address are also included. 
 
-The project aims to demonstrate the use of SQL in designing a structured database, establishing relationships between entities, efficient retrieval process and properly managing healthcare records all in one public repository on GitHub by the various group members.
+The project aims to demonstrate the use of SQL in designing a structured database, establishing relationships between entities, efficient retrieval process and properly managing healthcare records all in one public repository(computational_gr4) on GitHub.
 
 ## Objectives
 
@@ -123,7 +123,7 @@ The project demonstrates the use of SQL for:
   	
    You should see an output similar to the following:
  
-  <img width="200" height="90" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
+  <img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
   
 
 
@@ -136,7 +136,7 @@ The project demonstrates the use of SQL for:
 
 4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
-    <img width="468" height="186" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
+    <img width="538" height="250" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
 
 **Steps to create the database**
 
@@ -161,23 +161,25 @@ The project demonstrates the use of SQL for:
 
     - Create the Hospitals table and insert 40 hospitals data using the following command: 
           SOURCE codes/create_tables/Hospitals.sql;
-    - Check the column data types and view up to 10 rows using the following commands: \
-           DESCRIBE Hospitals; \
+    - Check the column data types and view up to 10 rows using the following commands:
+    
+    ```sql
+           DESCRIBE Hospitals; 
            SELECT * FROM Hospitals LIMIT 10;
-
+   ```
 3.	Create the Doctors table
 
     - Create the Doctors table and insert 100 generated names, dates of birth and addresses. Then randomly assign each doctor a hospital_id from the Hospitals table. This allows some hospitals to have no doctors and others to have more than one. \
         SOURCE codes/create_tables/Doctors.sql
 
     - Check the number of doctors at each hospital using the following command: 
-
-        SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho \
-        LEFT JOIN Doctors as do \
-        ON ho.hospital_id = do.hospital_id \
-        GROUP BY ho.hospital_id \
+   ```sql
+        SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho 
+        LEFT JOIN Doctors as do 
+        ON ho.hospital_id = do.hospital_id 
+        GROUP BY ho.hospital_id 
         ORDER BY count(do.doctor_id) ASC; 
-
+   ```
 4.	Create the Patients table
    
     - Create the Patients table and insert 600 generated names, dates of birth and addresses. Create a procedure that assigns each patient to a doctor with the fewest patients at the time, choosing randomly if several doctors are tied. This keeps the number of patients per doctor roughly equal. The procedure can also be called when a new patient is added. Run the following command. 
@@ -187,13 +189,13 @@ The project demonstrates the use of SQL for:
       **Note:** This code may take a while to run because it assigns a doctor_id to one patient at a time.
 
     - Check whether each doctor has roughly the same number of patients. 
-
-       SELECT do.name, COUNT(pa.patient_id) as num_patients \
-       FROM Doctors as do \
-       LEFT JOIN Patients as pa \
-       ON do.doctor_id = pa.doctor_id \
+    ```sql
+       SELECT do.name, COUNT(pa.patient_id) as num_patients 
+       FROM Doctors as do 
+       LEFT JOIN Patients as pa 
+       ON do.doctor_id = pa.doctor_id 
        GROUP BY do.doctor_id;
-
+    ```
 5.	Create the Medications table
    
     - Create the table and insert 30 medications data using the following command. 
@@ -201,9 +203,9 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Medications.sql
       
     - Check the data in the table. 
-
+    ```sql
         Select * from Medications;
-
+     ```
 6.	Create the Prescriptions table
    
     - Create the table and insert 500 prescriptions data using the following command. 
@@ -211,10 +213,10 @@ The project demonstrates the use of SQL for:
         SOURCE codes/create_tables/Prescriptions.sql
       
     - Check the data in the table. 
-
-       SELECT * FROM Prescriptions \
+```sql
+       SELECT * FROM Prescriptions 
        ORDER BY RAND() LIMIT 20;
-
+```
 7.	Create the Specialties lookup table
 
     - Create the table and insert 22 specialties data using the following command.
@@ -222,9 +224,9 @@ The project demonstrates the use of SQL for:
         SOURCE codes/create_tables/Specialties.sql
 
     - Check the data in the table.
-
+    ```sql
         SELECT * FROM Specialties;
-
+    ```
 8.	Create the Diseases table
 
     - Create the table and insert 60 diseases data, assigning the appropriate specialty_id from the Specialties table.
@@ -232,9 +234,9 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Diseases.sql 
 
     - Check the data in the table.
-
+    ```sql
          SELECT * FROM Diseases LIMIT 20;
-
+     ```
 9.	Link doctors to diseases through their specialties
 
     - Add a specialty_id column to the Doctors table. Then randomly select 50 doctors and assign each a random specialty_id from the Specialties table.
@@ -243,11 +245,11 @@ The project demonstrates the use of SQL for:
       
       
     - Check which doctors have been assigned a specialty_id.
-
-         SELECT name, specialty_id \
-         FROM Doctors \
+     ```sql
+         SELECT name, specialty_id 
+         FROM Doctors 
          WHERE specialty_id IS NOT NULL;
-      
+      ```
 10.	Create the Treatments junction table
 
     - Create the Treatments table and populate it with disease_id values from the Diseases table and med_id values from the Medications table. Use    FIND_IN_SET to match each medication name against the comma-separated list in the treatment_guide column of the Diseases table.
@@ -255,9 +257,9 @@ The project demonstrates the use of SQL for:
         SOURCE codes/create_tables/Treatments.sql
       
     - Check the data in the table.
-
+    ```sql
         SELECT * from Treatments;
-
+    ```
 11.	Create the Appointments table
 
     - Create the table and insert 600 appointments records.
@@ -265,11 +267,11 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Appointments.sql
 
     - Check the data in the table.
-
-        SELECT * FROM Appointments \
-        ORDER BY RAND() \
+  ```sql
+        SELECT * FROM Appointments 
+        ORDER BY RAND() 
         LIMIT 20;
-
+  ```
 12.	Create the Lab_tests table
 
     - Create the table and insert 30 lab tests records.
@@ -277,9 +279,9 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Lab_tests.sql
 
     - Check the data in the table.
-
+    ```sql
         SELECT * FROM Lab_tests;
-
+    ```
 
 13.	Create the Lab_results table
 
@@ -288,28 +290,30 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Lab_results.sql
 
     - Check the data in the table.
-
-         SELECT * FROM Lab_results \
-         ORDER BY RAND() \
+    ```sql
+         SELECT * FROM Lab_results 
+         ORDER BY RAND() 
          LIMIT 20;
-
+      ```
 **Congratulations! You’ve created the hospital_db database.**
 
  
    Now let’s check which tables we have.
-
-  SHOW TABLES;
-
+   
+   ```sql
+      SHOW TABLES;
+   ```
  
   You should see the following output.
 
-   <img width="468" height="222" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
+   <img width="580" height="250" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
 
   
   Then check which stored procedures are available to call.
+   ```sql
 
-   SHOW PROCEDURE STATUS WHERE Db = DATABASE();
-
+     SHOW PROCEDURE STATUS WHERE Db = DATABASE();
+   ```
  
   You should see one stored procedure named selecting_doctor.
 
@@ -327,10 +331,10 @@ The project demonstrates the use of SQL for:
 <summary> Print a list of all doctors from a particular hospital </summary>
 
 ```sql
-   SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name \
-       FROM Doctors as do \
-       INNER JOIN Hospitals as ho \
-       ON do.hospital_id = ho.hospital_id \
+   SELECT do.doctor_id, do.name as Doctor_name, ho.name as Hospital_name 
+       FROM Doctors as do 
+       INNER JOIN Hospitals as ho 
+       ON do.hospital_id = ho.hospital_id 
        WHERE do.hospital_id = 4; 
 ```
 
@@ -339,75 +343,75 @@ The project demonstrates the use of SQL for:
 <details>
 <summary> Print a list of all prescriptions for a particular patient, ordered by the prescription date </summary>
 
-\
-SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
-        FROM Prescriptions as pr \
-        LEFT JOIN Patients as pa \
-        ON pr.patient_id = pa.patient_id \
-        WHERE pa.patient_id = 141 \
-        ORDER BY date \
+```sql
+   SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date 
+        FROM Prescriptions as pr 
+        LEFT JOIN Patients as pa 
+        ON pr.patient_id = pa.patient_id 
+        WHERE pa.patient_id = 141 
+        ORDER BY date 
         ASC;
-        
+  ```      
 </details>
 
 <details>
 <summary> Print a list of all prescriptions that a particular doctor has prescribed </summary> 
 
-\
- SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name \
-       FROM Prescriptions as pr \
-       LEFT JOIN Doctors as do \
-       ON pr.doctor_id = do.doctor_id \
+```sql
+   SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name 
+       FROM Prescriptions as pr 
+       LEFT JOIN Doctors as do 
+       ON pr.doctor_id = do.doctor_id 
        WHERE do.doctor_id = 25;
-
+```
 </details>
 
 <details>
 
   <summary> Print a table showing all prescriptions ordered by patient name alphabetically </summary>
 
-\
-SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as Medication, pr.date as Prescribed_date, do.name as Doctor_name \
-      FROM Prescriptions as pr \
-      LEFT JOIN Patients as pa \
-      ON pa.patient_id = pr.patient_id \
-      LEFT JOIN Medications as me \
-      ON pr.med_id = me.med_id \
-      LEFT JOIN Doctors as do \
-      ON pr.doctor_id = do.doctor_id \
-      ORDER BY pa.name \
+```sql
+   SELECT pa.name as Patient_name, pr.prescript_id as Prescription_ID, me.name as Medication, pr.date as Prescribed_date, do.name as Doctor_name 
+      FROM Prescriptions as pr 
+      LEFT JOIN Patients as pa 
+      ON pa.patient_id = pr.patient_id 
+      LEFT JOIN Medications as me 
+      ON pr.med_id = me.med_id 
+      LEFT JOIN Doctors as do 
+      ON pr.doctor_id = do.doctor_id 
+      ORDER BY pa.name 
       ASC;
-      
+```   
 </details>
 
 <details>
 <summary> Add a new customer to the database, including being registered with one of the
    doctors </summary>
 
-  \
-  INSERT INTO Patients (name, DOB, address) \
-   SELECT  'Oliver Bennett', \
-        '1987-09-16', \
-        '24 Willowmere Lane, Exeter' \
-        ; \
-Call selecting_doctor();       \
-\
--- Checking if the patient has been added \
-SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';  
+```sql
+   INSERT INTO Patients (name, DOB, address) 
+   SELECT  'Oliver Bennett', 
+        '1987-09-16', 
+        '24 Willowmere Lane, Exeter' 
+        ; 
+Call selecting_doctor();       
 
+-- Checking if the patient has been added 
+   SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
+```
   </details>
   
 <details>
  <summary> Modify address details of an existing customer </summary>
 
-\
-UPDATE Patients \
-SET address = '24 Willowmere Lane, Exeter' \
-WHERE patient_id = 10; \
-\
--- Checking weather the patient's address has been updated \
-SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
+```sql
+   UPDATE Patients 
+   SET address = '24 Willowmere Lane, Exeter' 
+   WHERE patient_id = 10; 
 
+-- Checking weather the patient's address has been updated 
+   SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
+```
 </details>
 
 <details>
@@ -415,14 +419,15 @@ SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
    based at one particular hospital - that could be used for posting information mail to
    all of one hospital’s registered patients </summary>
 
-\
+```sql
    SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, pa.address as Patient_address, 
-    do.name as Registered_doctor , ho.name as Hospital_based from Patients as pa \
-LEFT JOIN Doctors as do \
-ON pa.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id  \
-WHERE do.hospital_id = 20; 
+    do.name as Registered_doctor , ho.name as Hospital_based from Patients as pa 
+   LEFT JOIN Doctors as do 
+   ON pa.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id  
+   WHERE do.hospital_id = 20;
+```
 
 </details>
 
@@ -430,86 +435,86 @@ WHERE do.hospital_id = 20;
 <summary> Print a list of all doctors based at Teaching hospitals which were accredited between
    2015-2024 </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital,  ho.hospital_type as Hospital_type, ho.accreditation_year as Accreditation_year \
-FROM Doctors as do \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-WHERE ho.hospital_type = 'Teaching' \
-AND ho.accreditation_year BETWEEN 2015 AND 2024;
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital,  ho.hospital_type as Hospital_type, ho.accreditation_year as    Accreditation_year 
+   FROM Doctors as do 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   WHERE ho.hospital_type = 'Teaching' 
+   AND ho.accreditation_year BETWEEN 2015 AND 2024;
+ ```
 </details>
 
 <details>
 <summary> List all patients who may have a particular disease based on which medication they
    have been prescribed </summary>
 
-\
-SELECT pa.patient_id as Patirnt_ID, pa.name as Patient_name, di.name as Disease, me.name as Medication FROM Patients as pa \
-INNER JOIN Prescriptions as pr \
-ON pa.patient_id = pr.patient_id \
-LEFT JOIN Treatments as tr \
-ON pr.med_id = tr.med_id \
-LEFT JOIN Medications as me \
-ON tr.med_id = me.med_id \
-LEFT JOIN Diseases as di \
-ON tr.disease_id = di.disease_id \
-Where me.name = 'Cetirizine';
-
+```sql
+   SELECT pa.patient_id as Patirnt_ID, pa.name as Patient_name, di.name as Disease, me.name as Medication FROM Patients as pa \
+   INNER JOIN Prescriptions as pr 
+   ON pa.patient_id = pr.patient_id 
+   LEFT JOIN Treatments as tr 
+   ON pr.med_id = tr.med_id 
+   LEFT JOIN Medications as me 
+   ON tr.med_id = me.med_id 
+   LEFT JOIN Diseases as di 
+   ON tr.disease_id = di.disease_id 
+   WHERE me.name = 'Cetirizine';
+```
 </details>
 
 <details>
 <summary> List all doctors based at who specialize in a particular disease </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do \
-INNER JOIN Diseases as di \
-ON do.specialty_id = di.specialty_id \
-LEFT JOIN Specialties as sp \
-ON do.specialty_id = sp.specialty_id \
-WHERE di.name = 'Type 2 diabetes mellitus';
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, sp.name as Specialty, di.name as Disease from Doctors as do 
+   INNER JOIN Diseases as di 
+   ON do.specialty_id = di.specialty_id 
+   LEFT JOIN Specialties as sp 
+   ON do.specialty_id = sp.specialty_id 
+   WHERE di.name = 'Type 2 diabetes mellitus';
+```
 </details>
 
 <details>
 <summary> List all lab results for all patients over the age of 60 </summary>
 
-\
-SELECT re.result_id as Lab_result_ID, pa.name as Patient_name, TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) AS Age,
-    te.test_name as Test_name, re.result as Result, re.date as Reported_date \
-From Lab_results as re \
-INNER JOIN Patients as pa \
-ON re.patient_id = pa.patient_id \
-LEFT JOIN Lab_tests as te \
-ON re.test_id = te.test_id \
-WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
-
+```sql
+   SELECT re.result_id as Lab_result_ID, pa.name as Patient_name, TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) AS Age,
+    te.test_name as Test_name, re.result as Result, re.date as Reported_date 
+   FROM Lab_results as re 
+   INNER JOIN Patients as pa 
+   ON re.patient_id = pa.patient_id 
+   LEFT JOIN Lab_tests as te 
+   ON re.test_id = te.test_id 
+   WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
+```
 </details>
 
 <details>
 <summary> Print a list of all appointments for a given patient </summary>
 
-\
-SELECT ap.appoint_id as Appointment_ID, pa.name as Patient_name, ap.date as Appointment_date,
-    ap.time as Appointment_time \
-FROM Appointments as ap \
-INNER JOIN Patients as pa \
-ON ap.patient_id = pa.patient_id \
-WHERE pa.patient_id = 10;
-
+```sql
+   SELECT ap.appoint_id as Appointment_ID, pa.name as Patient_name, ap.date as Appointment_date,
+    ap.time as Appointment_time 
+   FROM Appointments as ap 
+   INNER JOIN Patients as pa 
+   ON ap.patient_id = pa.patient_id 
+   WHERE pa.patient_id = 10;
+```
 </details>
 
 <details>
 <summary> Print a list of all appointments for a given doctor </summary> 
 
-\
-SELECT ap.appoint_id as Appointment_ID, do.name as Doctor_name, ap.date as Appointment_date,
-    ap.time as Appointment_time \
-FROM Appointments as ap \
-INNER JOIN Doctors as do \
-ON ap.doctor_id = do.doctor_id \
-WHERE do.doctor_id = 20;
-
+```sql
+   SELECT ap.appoint_id as Appointment_ID, do.name as Doctor_name, ap.date as Appointment_date,
+    ap.time as Appointment_time 
+   FROM Appointments as ap 
+   INNER JOIN Doctors as do 
+   ON ap.doctor_id = do.doctor_id 
+   WHERE do.doctor_id = 20;
+```
 </details>
 
 <details>
@@ -518,99 +523,99 @@ WHERE do.doctor_id = 20;
     include only these 4 columns: the medication name, the name of doctor who
     prescribed it, the name of the patient, and the name of hospital </summary>
 
-\
-SELECT pr.prescript_id as Prescription_ID, me.name as Medication_name, do.name as Prescribed_doctor,
-    pa.name as Patient_name, ho.name as Hospital \
-FROM Prescriptions as pr \
-INNER JOIN Doctors as do \
-ON pr.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-INNER JOIN Patients as pa \
-ON pr.patient_id = pa.patient_id \
-LEFT JOIN Medications as me \
-ON pr.med_id = me.med_id \
-WHERE ho.hospital_id = 20 \
-ORDER BY me.name ASC;
-
+```sql
+   SELECT pr.prescript_id as Prescription_ID, me.name as Medication_name, do.name as Prescribed_doctor,
+    pa.name as Patient_name, ho.name as Hospital 
+   FROM Prescriptions as pr 
+   INNER JOIN Doctors as do 
+   ON pr.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   INNER JOIN Patients as pa 
+   ON pr.patient_id = pa.patient_id 
+   LEFT JOIN Medications as me 
+   ON pr.med_id = me.med_id 
+   WHERE ho.hospital_id = 20 
+   ORDER BY me.name ASC;
+```
 </details>
 
 <details>
 <summary> Print a list of all lab results from all hospitals that were accredited between 2013-
     2020 </summary>
 
-\
-SELECT re.result_id as Lab_result_ID, te.test_name as Test_name, re.result as Result, ho.name as Hospital,
-    ho.accreditation_year as Accreditation_year \
-From Lab_results as re \
-INNER JOIN Doctors as do \
-ON re.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-LEFT JOIN Lab_tests as te \
-ON re.test_id = te.test_id \
-WHERE ho.accreditation_year BETWEEN 2013 and 2020;
-
+```sql
+   SELECT re.result_id as Lab_result_ID, te.test_name as Test_name, re.result as Result, ho.name as Hospital,
+    ho.accreditation_year as Accreditation_year 
+   From Lab_results as re 
+   INNER JOIN Doctors as do 
+   ON re.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   LEFT JOIN Lab_tests as te 
+   ON re.test_id = te.test_id 
+   WHERE ho.accreditation_year BETWEEN 2013 and 2020;
+```
 </details>
 
 <details>
 <summary> Identify which doctor has made the most prescriptions </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, count(pr.prescript_id) as Number_of_prescriptions \
-FROM Prescriptions as pr \
-LEFT JOIN Doctors as do \
-ON pr.doctor_id = do.doctor_id \
-GROUP BY pr.doctor_id \
-ORDER BY count(pr.prescript_id) DESC \
-LIMIT 1;
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, count(pr.prescript_id) as Number_of_prescriptions 
+   FROM Prescriptions as pr 
+   LEFT JOIN Doctors as do 
+   ON pr.doctor_id = do.doctor_id 
+   GROUP BY pr.doctor_id 
+   ORDER BY count(pr.prescript_id) DESC 
+   LIMIT 1;
+```
 </details>
 
 <details>
 <summary> Print a list of all doctors at the hospital with biggest size (number of beds) </summary>
 
-\
-SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital, ho.number_of_beds as number_of_beds \
-FROM Doctors as do \
-INNER JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
-
+```sql
+   SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital, ho.number_of_beds as number_of_beds 
+   FROM Doctors as do 
+   INNER JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
+```
 </details>
 
 <details>
 <summary> A list of all hospital names which were accredited prior to 2015 and do have
     Emergency Service facilities </summary>
 
-\
-SELECT hospital_id as Hospital_ID, `name` as Hospital_name, accreditation_year as Accreditation_year,
-    emergency_services as Emergency_service \
-FROM Hospitals \
-WHERE accreditation_year < 2015 AND emergency_services = TRUE;
-
+```sql
+   SELECT hospital_id as Hospital_ID, `name` as Hospital_name, accreditation_year as Accreditation_year,
+    emergency_services as Emergency_service 
+   FROM Hospitals 
+   WHERE accreditation_year < 2015 AND emergency_services = TRUE;
+```
 </details>
 
 <details>
 <summary> A list of patients registered with doctors who are based at hospital with <400 beds </summary>
 
-\
-SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, do.name as Doctor_name, ho.name as Hospital,
-    ho.number_of_beds as Number_of_beds \
-FROM Patients as pa \
-INNER JOIN Doctors as do \
-ON pa.doctor_id = do.doctor_id \
-LEFT JOIN Hospitals as ho \
-ON do.hospital_id = ho.hospital_id \
-WHERE ho.number_of_beds < 400;
-
+```sql
+   SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, do.name as Doctor_name, ho.name as Hospital,
+    ho.number_of_beds as Number_of_beds 
+   FROM Patients as pa 
+   INNER JOIN Doctors as do 
+   ON pa.doctor_id = do.doctor_id 
+   LEFT JOIN Hospitals as ho 
+   ON do.hospital_id = ho.hospital_id 
+   WHERE ho.number_of_beds < 400;
+```
 </details>
 
 ## Project Files
 <img width="500" height="800" alt="image" src="https://github.com/user-attachments/assets/52e41688-740a-4b6f-b9dd-e533af6dcb3a" />
  
 \
-The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
+The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The project plan folder contains five separate subfolders: the ERD, the flowchart, the GitHub folder tree, task division flow and the version control flow. The flowchart folder also holds four flowchart diagrams.The Github folder tree holds a diagram that shows the full structure of the project's public repository. The task division folder contains the diagram showing how tasks were split between the team and which team member undertook a specific task. The version control folder shows what parts of the project were carried out on the GitHub Web Interface and the parts done on Terminal. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
 
 
 
