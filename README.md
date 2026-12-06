@@ -589,8 +589,21 @@ FROM Hospitals \
 WHERE accreditation_year < 2015 AND emergency_services = TRUE;
 
 </details>
-20. A list of patients registered with doctors who are based at hospital with <400 beds
 
+<details>
+<summary> A list of patients registered with doctors who are based at hospital with <400 beds </summary>
+
+\
+SELECT pa.patient_id as Patient_ID, pa.name as Patient_name, do.name as Doctor_name, ho.name as Hospital,
+    ho.number_of_beds as Number_of_beds \
+FROM Patients as pa \
+INNER JOIN Doctors as do \
+ON pa.doctor_id = do.doctor_id \
+LEFT JOIN Hospitals as ho \
+ON do.hospital_id = ho.hospital_id \
+WHERE ho.number_of_beds < 400;
+
+</details>
 
 ## Project Files
 <img width="500" height="800" alt="image" src="https://github.com/user-attachments/assets/52e41688-740a-4b6f-b9dd-e533af6dcb3a" />
