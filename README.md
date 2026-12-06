@@ -10,7 +10,7 @@
 >This group project is part of the Computational Skills for Health and Life Sciences module on the MSc Health Data Science programme at the University of Exeter.
 
 <details open>
-<summary> Group members </summary>
+<summary><h2> Group members</h2></summary>
 
 | No.  | Name                    |    Program                          | Student ID |
 |-----:|-------------------------|-------------------------------------|-|
@@ -98,7 +98,7 @@ The project demonstrates the use of SQL for:
 ## Database Setup and How to Use it
 
 <details>
-<summary> hospital_db Setup Guide </summary>
+<summary><h3> hospital_db Setup Guide </h3></summary>
  
 \
 Clone the computational_gr4 repository to the Ubuntu server
@@ -336,21 +336,22 @@ You should then see an output similar to the following:
 
 ## Queries and Functionality
 
-<details>
+<details open>
 <summary>Table aliases used in the queries</summary>
 
-\
-•	hosp = Hospitals \
-•	doc = Doctors \
-•	pt = Patients \
-•	med = Medications \
-•	pres = Prescriptions \
-•	spec = Specialties \
-•	dis = Diseases \
-•	appt = Appointments \
-•	trt = Treatments \
-•	lt = Lab_tests \
-•	lr = Lab_results 
+| Aliases| Tables |
+|------|----------|
+|hosp | Hospitals |
+|doc | Doctors |
+|pt | Patients |
+|med | Medications |
+|pres | Prescriptions |
+|	spec | Specialties |
+|	dis |Diseases |
+|appt | Appointments|
+|trt |Treatments |
+|lt |Lab_tests |
+|lr |Lab_results |
 
 </details>
 
