@@ -413,8 +413,18 @@ LEFT JOIN Hospitals as ho \
 ON do.hospital_id = ho.hospital_id  \
 WHERE do.hospital_id = 20; 
 </details>
-9. Print a list of all doctors based at Teaching hospitals which were accredited between
-   2015-2024
+<details>
+<summary> Print a list of all doctors based at Teaching hospitals which were accredited between
+   2015-2024 </summary>
+
+\
+SELECT do.doctor_id as Doctor_ID, do.name as Doctor_name, ho.name as Hospital,  ho.hospital_type as Hospital_type, ho.accreditation_year as Accreditation_year \
+FROM Doctors as do \
+LEFT JOIN Hospitals as ho \
+ON do.hospital_id = ho.hospital_id \
+WHERE ho.hospital_type = 'Teaching' \
+AND ho.accreditation_year BETWEEN 2015 AND 2024;
+</details>
 10. List all patients who may have a particular disease based on which medication they
    have been prescribed
 11. List all doctors based at who specialize in a particular disease
