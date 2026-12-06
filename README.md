@@ -123,7 +123,7 @@ The project demonstrates the use of SQL for:
   	
    You should see an output similar to the following:
  
-  <img width="200" height="90" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
+  <img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
   
 
 
@@ -136,7 +136,7 @@ The project demonstrates the use of SQL for:
 
 4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
-    <img width="468" height="186" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
+    <img width="538" height="250" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
 
 **Steps to create the database**
 
@@ -195,7 +195,7 @@ The project demonstrates the use of SQL for:
        LEFT JOIN Patients as pa 
        ON do.doctor_id = pa.doctor_id 
        GROUP BY do.doctor_id;
-   ```
+    ```
 5.	Create the Medications table
    
     - Create the table and insert 30 medications data using the following command. 
@@ -306,13 +306,14 @@ The project demonstrates the use of SQL for:
  
   You should see the following output.
 
-   <img width="468" height="222" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
+   <img width="580" height="250" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
 
   
   Then check which stored procedures are available to call.
+   ```sql
 
-   SHOW PROCEDURE STATUS WHERE Db = DATABASE();
-
+     SHOW PROCEDURE STATUS WHERE Db = DATABASE();
+   ```
  
   You should see one stored procedure named selecting_doctor.
 
