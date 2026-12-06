@@ -497,7 +497,19 @@ ON ap.patient_id = pa.patient_id \
 WHERE pa.patient_id = 10;
 
 </details>
-14. Print a list of all appointments for a given doctor
+
+<details>
+<summary> Print a list of all appointments for a given doctor </summary> 
+
+\
+SELECT ap.appoint_id as Appointment_ID, do.name as Doctor_name, ap.date as Appointment_date,
+    ap.time as Appointment_time \
+FROM Appointments as ap \
+INNER JOIN Doctors as do \
+ON ap.doctor_id = do.doctor_id \
+WHERE do.doctor_id = 20;
+
+</details>
 15. Print all prescriptions made from a particular hospital ordered alphabetically by the
     name of the medication being prescribed - The output of this SQL query should
     include only these 4 columns: the medication name, the name of doctor who
