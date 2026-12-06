@@ -355,7 +355,7 @@ You should then see an output similar to the following:
 </details>
 
 <details>
-<summary> Print a list of all doctors from a particular hospital </summary>
+<summary> Print a list of all doctors from a hospital_id 4 </summary>
 
 ```sql
        SELECT doc.doctor_id, doc.name as doctor_name, hosp.hospital_id, hosp.name as hospital_name
@@ -368,7 +368,7 @@ You should then see an output similar to the following:
 </details>
 
 <details>
-<summary> Print a list of all prescriptions for a particular patient, ordered by the prescription date </summary>
+<summary> Print a list of all prescriptions for a patient_id 141, ordered by the prescription date </summary>
 
 ```sql
         SELECT pres.prescript_id, pt.patient_id, pt.name as patient_name, pres.date as prescribed_date
@@ -382,7 +382,7 @@ You should then see an output similar to the following:
 </details>
 
 <details>
-<summary> Print a list of all prescriptions that a particular doctor has prescribed </summary> 
+<summary> Print a list of all prescriptions that a doctor_id 25 has prescribed </summary> 
 
 ```sql
        SELECT pres.prescript_id, doc.doctor_id, doc.name as doctor_name
