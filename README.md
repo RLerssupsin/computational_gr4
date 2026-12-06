@@ -327,14 +327,7 @@ The project demonstrates the use of SQL for:
 <summary> Print a list of all doctors from a particular hospital </summary>
 
    \
-   INSERT INTO Patients (name, DOB, address) \
-   SELECT  'Oliver Bennett', \
-        '1987-09-16', \
-        '24 Willowmere Lane, Exeter' \
-        ; \
-Call selecting_doctor();       \
--- Checking if the patient has been added \
-SELECT * FROM Patients WHERE `name` = 'Oliver Bennett'; 
+   
 
 </details>
 
@@ -346,9 +339,32 @@ SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
 </details>
 4. Print a list of all prescriptions that a particular doctor has prescribed
 5. Print a table showing all prescriptions ordered by patient name alphabetically
-6. Add a new customer to the database, including being registered with one of the
-   doctors
-7. Modify address details of an existing customer
+<details>
+<summary>Add a new customer to the database, including being registered with one of the
+   doctors </summary>
+
+  \
+  INSERT INTO Patients (name, DOB, address) \
+   SELECT  'Oliver Bennett', \
+        '1987-09-16', \
+        '24 Willowmere Lane, Exeter' \
+        ; \
+Call selecting_doctor();       \
+\
+-- Checking if the patient has been added \
+SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';  
+  </details>
+<details>
+ <summary> Modify address details of an existing customer </summary>
+
+\
+UPDATE Patients \
+SET address = '24 Willowmere Lane, Exeter' \
+WHERE patient_id = 10; \
+\
+-- Checking weather the patient's address has been updated \
+SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
+</details>
 8. Print a list of all patient names and addresses for patients registered to doctors
    based at one particular hospital - that could be used for posting information mail to
    all of one hospital’s registered patients
