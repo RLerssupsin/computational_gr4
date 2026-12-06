@@ -577,8 +577,18 @@ ON do.hospital_id = ho.hospital_id \
 WHERE ho.number_of_beds = (SELECT max(number_of_beds) from Hospitals);
 
 </details>
-19. A list of all hospital names which were accredited prior to 2015 and do have
-    Emergency Service facilities
+
+<details>
+<summary> A list of all hospital names which were accredited prior to 2015 and do have
+    Emergency Service facilities </summary>
+
+\
+SELECT hospital_id as Hospital_ID, `name` as Hospital_name, accreditation_year as Accreditation_year,
+    emergency_services as Emergency_service \
+FROM Hospitals \
+WHERE accreditation_year < 2015 AND emergency_services = TRUE;
+
+</details>
 20. A list of patients registered with doctors who are based at hospital with <400 beds
 
 
