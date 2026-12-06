@@ -34,9 +34,9 @@
    - Project Files
 ## Project Overview
 
-This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. SQL queries that return filters such as searching the database for hospitals by accreditation date, bed count etc and updating data e.g. adding a patient and changing an address are also included. 
+This project entails the development of a relational Hospital Database built in MySQL, an Entity-Relationaship Diagram (ERD), a README page, a GitHub website page and a TeamPortfolio folder all in one public GitHub repository. The database is designed to manage hospital-related data such as maintaining records of hospitals, doctors, patients and all other relevant and confidential information surrounding them. It models hospitals at the top of the database structure linking to other tables including the doctors attending at the hospitals, patients, their disease diagnosis, appointments, lab tests and results, prescriptions and medications. The project also ran SQL queries to investigate table relationships and functionality such as look ups of doctors, patients, prescriptions, appointments and lab results by hospital, doctor name or id, patient name or id or diseases. Example SQL queries that return filters in the database for hospitals by accreditation date, bed count etc and updating data like patients records e.g. adding a patient and changing a patient's address are also included. 
 
-The project aims to demonstrate the use of SQL in designing a structured database, establishing relationships between entities, efficient retrieval process and properly managing healthcare records all in one public repository on GitHub by the various group members.
+The project aims to demonstrate the use of SQL in designing a structured database, establishing relationships between entities, efficient retrieval process and properly managing healthcare records all in one public repository(computational_gr4) on GitHub.
 
 ## Objectives
 
@@ -161,23 +161,25 @@ The project demonstrates the use of SQL for:
 
     - Create the Hospitals table and insert 40 hospitals data using the following command: 
           SOURCE codes/create_tables/Hospitals.sql;
-    - Check the column data types and view up to 10 rows using the following commands: \
-           DESCRIBE Hospitals; \
+    - Check the column data types and view up to 10 rows using the following commands:
+    
+    ```sql
+           DESCRIBE Hospitals; 
            SELECT * FROM Hospitals LIMIT 10;
-
+   ```
 3.	Create the Doctors table
 
     - Create the Doctors table and insert 100 generated names, dates of birth and addresses. Then randomly assign each doctor a hospital_id from the Hospitals table. This allows some hospitals to have no doctors and others to have more than one. \
         SOURCE codes/create_tables/Doctors.sql
 
     - Check the number of doctors at each hospital using the following command: 
-
-        SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho \
-        LEFT JOIN Doctors as do \
-        ON ho.hospital_id = do.hospital_id \
-        GROUP BY ho.hospital_id \
+   ```sql
+        SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho 
+        LEFT JOIN Doctors as do 
+        ON ho.hospital_id = do.hospital_id 
+        GROUP BY ho.hospital_id 
         ORDER BY count(do.doctor_id) ASC; 
-
+   ```
 4.	Create the Patients table
    
     - Create the Patients table and insert 600 generated names, dates of birth and addresses. Create a procedure that assigns each patient to a doctor with the fewest patients at the time, choosing randomly if several doctors are tied. This keeps the number of patients per doctor roughly equal. The procedure can also be called when a new patient is added. Run the following command. 
@@ -187,13 +189,13 @@ The project demonstrates the use of SQL for:
       **Note:** This code may take a while to run because it assigns a doctor_id to one patient at a time.
 
     - Check whether each doctor has roughly the same number of patients. 
-
-       SELECT do.name, COUNT(pa.patient_id) as num_patients \
-       FROM Doctors as do \
-       LEFT JOIN Patients as pa \
-       ON do.doctor_id = pa.doctor_id \
+    ```sql
+       SELECT do.name, COUNT(pa.patient_id) as num_patients 
+       FROM Doctors as do 
+       LEFT JOIN Patients as pa 
+       ON do.doctor_id = pa.doctor_id 
        GROUP BY do.doctor_id;
-
+   ```
 5.	Create the Medications table
    
     - Create the table and insert 30 medications data using the following command. 
@@ -201,9 +203,9 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Medications.sql
       
     - Check the data in the table. 
-
+    ```sql
         Select * from Medications;
-
+     ```
 6.	Create the Prescriptions table
    
     - Create the table and insert 500 prescriptions data using the following command. 
@@ -211,10 +213,10 @@ The project demonstrates the use of SQL for:
         SOURCE codes/create_tables/Prescriptions.sql
       
     - Check the data in the table. 
-
-       SELECT * FROM Prescriptions \
+```sql
+       SELECT * FROM Prescriptions 
        ORDER BY RAND() LIMIT 20;
-
+```
 7.	Create the Specialties lookup table
 
     - Create the table and insert 22 specialties data using the following command.
@@ -222,9 +224,9 @@ The project demonstrates the use of SQL for:
         SOURCE codes/create_tables/Specialties.sql
 
     - Check the data in the table.
-
+    ```sql
         SELECT * FROM Specialties;
-
+    ```
 8.	Create the Diseases table
 
     - Create the table and insert 60 diseases data, assigning the appropriate specialty_id from the Specialties table.
@@ -232,9 +234,9 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Diseases.sql 
 
     - Check the data in the table.
-
+    ```sql
          SELECT * FROM Diseases LIMIT 20;
-
+     ```
 9.	Link doctors to diseases through their specialties
 
     - Add a specialty_id column to the Doctors table. Then randomly select 50 doctors and assign each a random specialty_id from the Specialties table.
@@ -243,11 +245,11 @@ The project demonstrates the use of SQL for:
       
       
     - Check which doctors have been assigned a specialty_id.
-
-         SELECT name, specialty_id \
-         FROM Doctors \
+     ```sql
+         SELECT name, specialty_id 
+         FROM Doctors 
          WHERE specialty_id IS NOT NULL;
-      
+      ```
 10.	Create the Treatments junction table
 
     - Create the Treatments table and populate it with disease_id values from the Diseases table and med_id values from the Medications table. Use    FIND_IN_SET to match each medication name against the comma-separated list in the treatment_guide column of the Diseases table.
@@ -255,9 +257,9 @@ The project demonstrates the use of SQL for:
         SOURCE codes/create_tables/Treatments.sql
       
     - Check the data in the table.
-
+    ```sql
         SELECT * from Treatments;
-
+    ```
 11.	Create the Appointments table
 
     - Create the table and insert 600 appointments records.
@@ -265,11 +267,11 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Appointments.sql
 
     - Check the data in the table.
-
-        SELECT * FROM Appointments \
-        ORDER BY RAND() \
+  ```sql
+        SELECT * FROM Appointments 
+        ORDER BY RAND() 
         LIMIT 20;
-
+  ```
 12.	Create the Lab_tests table
 
     - Create the table and insert 30 lab tests records.
@@ -277,9 +279,9 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Lab_tests.sql
 
     - Check the data in the table.
-
+    ```sql
         SELECT * FROM Lab_tests;
-
+    ```
 
 13.	Create the Lab_results table
 
@@ -288,18 +290,19 @@ The project demonstrates the use of SQL for:
          SOURCE codes/create_tables/Lab_results.sql
 
     - Check the data in the table.
-
-         SELECT * FROM Lab_results \
-         ORDER BY RAND() \
+    ```sql
+         SELECT * FROM Lab_results 
+         ORDER BY RAND() 
          LIMIT 20;
-
+      ```
 **Congratulations! You’ve created the hospital_db database.**
 
  
    Now let’s check which tables we have.
-
-  SHOW TABLES;
-
+   
+   ```sql
+      SHOW TABLES;
+   ```
  
   You should see the following output.
 
@@ -611,7 +614,7 @@ Call selecting_doctor();
 <img width="500" height="800" alt="image" src="https://github.com/user-attachments/assets/52e41688-740a-4b6f-b9dd-e533af6dcb3a" />
  
 \
-The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
+The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The project plan folder  The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
 
 
 
