@@ -328,6 +328,23 @@ The project demonstrates the use of SQL for:
 ## Queries and Functionality
 
 <details>
+<summary>Table aliases used in the queries</summary>
+  
+•	hosp = Hospitals \
+•	doc = Doctors \
+•	pt = Patients \
+•	med = Medications \
+•	pres = Prescriptions \
+•	spec = Specialties \
+•	dis = Diseases \
+•	appt = Appointments \
+•	trt = Treatments \
+•	lt = Lab_tests \
+•	lr = Lab_results 
+
+</details>
+
+<details>
 <summary> Print a list of all doctors from a particular hospital </summary>
 
 ```sql
