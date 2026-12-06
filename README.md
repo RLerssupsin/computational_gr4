@@ -349,6 +349,12 @@ SELECT pr.prescript_id, pa.patient_id, pa.name, pr.date as prescribed_date \
 <details>
 <summary> Print a list of all prescriptions that a particular doctor has prescribed </summary> 
 
+\
+ SELECT pr.prescript_id, do.doctor_id, do.name as Doctor_name \
+       FROM Prescriptions as pr \
+       LEFT JOIN Doctors as do \
+       ON pr.doctor_id = do.doctor_id \
+       WHERE do.doctor_id = 25;
 
 </details>
 5. Print a table showing all prescriptions ordered by patient name alphabetically
