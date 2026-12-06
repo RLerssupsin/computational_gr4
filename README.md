@@ -484,7 +484,19 @@ ON re.test_id = te.test_id \
 WHERE TIMESTAMPDIFF(YEAR, pa.DOB, CURDATE()) > 60;
 
 </details>
-13. Print a list of all appointments for a given patient
+
+<details>
+<summary> Print a list of all appointments for a given patient </summary>
+
+\
+SELECT ap.appoint_id as Appointment_ID, pa.name as Patient_name, ap.date as Appointment_date,
+    ap.time as Appointment_time \
+FROM Appointments as ap \
+INNER JOIN Patients as pa \
+ON ap.patient_id = pa.patient_id \
+WHERE pa.patient_id = 10;
+
+</details>
 14. Print a list of all appointments for a given doctor
 15. Print all prescriptions made from a particular hospital ordered alphabetically by the
     name of the medication being prescribed - The output of this SQL query should
