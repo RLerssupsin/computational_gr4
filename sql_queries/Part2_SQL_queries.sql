@@ -16,20 +16,20 @@
 INSERT INTO Patients (name, DOB, address)
 SELECT  'Oliver Bennett',
         '1987-09-16',
-        '24 Willowmere Lane, Exeter'
-        ;
+        '24 Willowmere Lane, Exeter, EX4 7DP';
 Call selecting_doctor();        
 -- Checking weather the patient has been added
 SELECT * FROM Patients WHERE `name` = 'Oliver Bennett';
 
--- 2.Modify address of patient_id 10 to '24 Willowmere Lane, Exeter'
+-- 2.Modify address of patient_id 10 to '47 Willowmere Close, Exeter, EX4 7XZ'
 UPDATE Patients
-SET address = '24 Willowmere Lane, Exeter'
+SET address = '47 Willowmere Close, Exeter, EX4 7XZ'
 WHERE patient_id = 10;
 -- Checking weather the patient's address has been updated
 SELECT `name`, `address` FROM Patients WHERE Patient_id = 10;
 
 -- 3.Print list of all patients's posting information mail registered to doctors based at hospital_id 20
+-- that could be used for posting information mail to all of one hospital’s registered patients.
 SELECT pt.patient_id, pt.name as patient_name, pt.address as patient_address, 
     doc.name as registered_doctor ,hosp.hospital_id, hosp.name as hospital_based 
 FROM Patients as pt 
@@ -98,11 +98,9 @@ INNER JOIN Doctors as doc
 ON appt.doctor_id = doc.doctor_id
 WHERE doc.doctor_id = 20;
 
---10.	Print all prescriptions made from a hospital_id 20, 
+--10.	Print all prescriptions made from a hospital_id 20 
 -- ordered alphabetically by the name of the medication being prescribed 
--- The output of this SQL query should include only these 4 columns: 
---the medication name, the name of doctor who prescribed it, 
---the name of the patient, and the name of hospital.
+-- The output of this SQL query will include 4 columns: medication_name, prescribed_doctor, patient_name, hospital_name
 
 SELECT med.name as medication_name, doc.name as prescribed_doctor,
     pt.name as patient_name, hosp.name as hospital_name
