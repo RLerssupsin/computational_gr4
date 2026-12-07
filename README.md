@@ -114,7 +114,7 @@ The project demonstrates the use of SQL for:
        ```bash
              ssh -X -i yourfile.pem ubuntu@your.IP.address
        ```
-2.	This guide assumes you have Git installed. Otherwise, see the Git website! 
+2.	This guide assumes you have Git installed. Otherwise, see [the Git website!](https://git-scm.com/about) 
 3.	Clone the computational_gr4 repository using the following Git command:
        ```bash 
              git clone https://github.com/RLerssupsin/computational_gr4.git
@@ -348,7 +348,7 @@ Let’s test how the tables work with a variety of SQL queries!
       ```bash
              cd /absolute/path/on/your/Mac
       ```
-2.	This guide assumes you have Git installed. Otherwise, see the Git website! 
+2.	This guide assumes you have Git installed. Otherwise, see [the Git website!](https://git-scm.com/about) 
 3.	Clone the computational_gr4 repository using the following Git command:
        ```bash 
              git clone https://github.com/RLerssupsin/computational_gr4.git
