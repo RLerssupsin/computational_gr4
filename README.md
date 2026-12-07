@@ -342,7 +342,7 @@ Let’s test how the tables work with a variety of SQL queries!
 </details>
 
 <details>
-<summary> For <strong><ins>Local machine</ins></strong> and the <strong><ins>root</ins></strong> MySQL Account </summary>
+<summary> For <strong><ins>Local machine</ins></strong> and the <strong><ins>root</ins></strong> or any other MySQL Account </summary>
  
 \
 **Clone the computational_gr4 repository to your Local machine**
@@ -366,8 +366,10 @@ Let’s test how the tables work with a variety of SQL queries!
        ```bash
              mysql -u root -p -e "SET GLOBAL local_infile = ON; SHOW GLOBAL VARIABLES LIKE 'local_infile';"
        ```
-             Password:
+       <strong>Note:</srong> If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
   	
+             Password:
+      
    You should see an output similar to the following:
  
   <img width="500" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
@@ -380,9 +382,12 @@ Let’s test how the tables work with a variety of SQL queries!
              mysql -u root -p --local-infile=0 \
     --load-data-local-dir="/absolute/path/on/your/Mac/computational_gr4"
        ```
+       <strong>Note:</srong> If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
+  	
              Password:
+  	
 
-4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
+5.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
     <img width="538" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
 
