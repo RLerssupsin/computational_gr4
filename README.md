@@ -102,7 +102,7 @@ The project demonstrates the use of SQL for:
 
 ### 👩🏻‍💻 hospital_db Setup Instructions 👨🏻‍💻
 <details>
-<summary> For Ubuntu Server and the hds MySQL Account </summary>
+<summary> For <strong><ins>Ubuntu Server</ins></strong> and the <strong><ins>hds</ins></strong> MySQL Account </summary>
  
 \
 **Clone the computational_gr4 repository to the ubuntu server**
@@ -342,7 +342,7 @@ Let’s test how the tables work with a variety of SQL queries!
 </details>
 
 <details>
-<summary> For Local machine and the root MySQL Account </summary>
+<summary> For <strong><ins>Local machine</ins></strong> and the <strong><ins>root</ins></strong> MySQL Account </summary>
  
 \
 **Clone the computational_gr4 repository to your Local machine**
