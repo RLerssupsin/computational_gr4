@@ -39,7 +39,7 @@ This project entails the development of a relational Hospital Database built in 
 
 The project aims to demonstrate the use of SQL in designing a structured database, establishing relationships between entities, efficient retrieval process and properly managing healthcare records all in one public repository(computational_gr4) on GitHub.
 
-[**GitHub pages**](https://rlerssupsin.github.io/computational_gr4)
+[**GitHub pages**](https://rlerssupsin.github.io/computational_gr4/)
 
 ## Objectives
 
