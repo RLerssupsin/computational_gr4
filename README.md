@@ -99,7 +99,7 @@ The project demonstrates the use of SQL for:
 ## Database Setup and How to Use it
 
 <details>
-<summary><h3> hospital_db Setup Instructions </h3></summary>
+<summary><h3>👩🏻‍💻 hospital_db Setup Instructions 👨🏻‍💻 </h3></summary>
  
 \
 **Clone the computational_gr4 repository to the Ubuntu server**
