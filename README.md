@@ -377,7 +377,7 @@ Let’s test how the tables work with a variety of SQL queries!
 
 
 
-3.	Assume we are on the computational_gr4 directory, then connect to the MySQL server:
+3.	Assuming you are in the computational_gr4 directory on the terminal, then connect to the MySQL server:
        ```bash
              mysql -u root -p --local-infile=1
        ```
