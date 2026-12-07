@@ -377,10 +377,9 @@ Let’s test how the tables work with a variety of SQL queries!
 
 
 
-3.	Connect to the MySQL server and specify the computational_gr4 directory for loading local data using the following command:
+3.	Assume we are on the computational_gr4 directory, then connect to the MySQL server:
        ```bash
-             mysql -u root -p --local-infile=0 \
-    --load-data-local-dir="/absolute/path/on/your/Mac/computational_gr4"
+             mysql -u root -p --local-infile=1
        ```
        <strong>Note:</srong> If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
   	
