@@ -100,12 +100,13 @@ The project demonstrates the use of SQL for:
 
 ## Database Setup and How to Use it
 
+### 👩🏻‍💻 hospital_db Setup Instructions 👨🏻‍💻
 <details>
-<summary><h3>👩🏻‍💻 hospital_db Setup Instructions 👨🏻‍💻 </h3></summary>
+<summary> For Ubuntu Server and the hds MySQL Account </summary>
  
 \
-**Clone the computational_gr4 repository to the Ubuntu server**
-  1. Connect to the Ubuntu server 
+**Clone the computational_gr4 repository to the ubuntu server**
+1. Connect to the Ubuntu server 
      - Open the terminal 
      - Navigate to
        ```bash
@@ -115,19 +116,19 @@ The project demonstrates the use of SQL for:
        ```bash
              ssh -X -i yourfile.pem ubuntu@your.IP.address
        ```
-2.	This guide assumes you have Git installed. Otherwise, see the Git website! 
+2.	This guide assumes you have Git installed. Otherwise, see [the Git website!](https://git-scm.com/about) 
 3.	Clone the computational_gr4 repository using the following Git command:
        ```bash 
              git clone https://github.com/RLerssupsin/computational_gr4.git
        ```
-5. You now have the computational_gr4 repository ready to use to create the hospital_db database.
+4. You now have the computational_gr4 repository ready to use to create the hospital_db database.
 
 **Connect to MySQL server**
 1.	Assuming you are now on the Ubuntu server, navigate to the computational_gr4 directory using the cd command:
        ```bash
              cd hpdm172/computational_gr4
        ```
-3.	Turn on local_infile to allow local files to be imported into the hds MySQL server using the following command:
+2.	Turn on local_infile to allow local files to be imported into the hds MySQL server using the following command:
        ```bash
              mysql -u hds -p -e "SET GLOBAL local_infile = ON; SHOW GLOBAL VARIABLES LIKE 'local_infile';"
        ```
@@ -147,27 +148,265 @@ The project demonstrates the use of SQL for:
        ```
              Password: hds_msc
 
-5.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
+4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
     <img width="538" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
 
 **Steps to create the database**
 
 1.	Create and select the hospital_db database using the following command:
-    ```sql
+    
           SOURCE codes/create_tables/Create_hospital_db.sql;
-    ```
+    
 You should then see an output similar to the following:
 
    <img width="468" alt="image" src="https://github.com/user-attachments/assets/d6197898-d5b8-4025-a231-86e728a8d948" />
 
    Check whether the database has been created using the following command:
-    ```sql
+    
           SHOW DATABASES;
-    ```
+    
    You should then see hospital_db in the list.
 
    <img width="184" alt="image" src="https://github.com/user-attachments/assets/7c2465c6-5013-46e4-a135-4be6a68da2d3" />
+
+   To use hospital_db using following command:
+   
+          USE hospital_db;
+    
+2.	Create the Hospitals table
+
+    - Create the Hospitals table and insert 40 hospitals data using the following command:
+    ```sql
+          SOURCE codes/create_tables/Hospitals.sql;
+    ```
+    - Check the column data types and view up to 10 rows using the following commands:    
+    ```sql
+          DESCRIBE Hospitals;
+    ```
+    or
+  	```sql
+          SELECT * FROM Hospitals LIMIT 10;
+     ```
+4.	Create the Doctors table
+
+    - Create the Doctors table and insert 100 generated names, dates of birth and addresses. Then randomly assign each doctor a hospital_id from the Hospitals table. This allows some hospitals to have no doctors and others to have more than one.
+    ```sql
+          SOURCE codes/create_tables/Doctors.sql
+    ```
+    - Check the number of doctors at each hospital using the following command: 
+    ```sql
+          SELECT ho.name as Hospital_name, COUNT(do.doctor_id) as Number_of_doctors FROM Hospitals as ho 
+          LEFT JOIN Doctors as do 
+          ON ho.hospital_id = do.hospital_id 
+          GROUP BY ho.hospital_id 
+          ORDER BY count(do.doctor_id) ASC; 
+     ```
+4.	Create the Patients table
+   
+    - Create the Patients table and insert 600 generated names, dates of birth and addresses. Create a procedure that assigns each patient to a doctor with the fewest patients at the time, choosing randomly if several doctors are tied. This keeps the number of patients per doctor roughly equal. The procedure can also be called when a new patient is added. Run the following command. 
+    ```sql
+          SOURCE codes/create_tables/Patients.sql
+    ```
+    **Note:** This code may take a while to run because it assigns a doctor_id to one patient at a time.
+    - Check whether each doctor has roughly the same number of patients. 
+    ```sql
+          SELECT do.name, COUNT(pa.patient_id) as num_patients 
+          FROM Doctors as do 
+          LEFT JOIN Patients as pa 
+          ON do.doctor_id = pa.doctor_id 
+          GROUP BY do.doctor_id;
+    ```
+5.	Create the Medications table
+   
+    - Create the table and insert 30 medications data using the following command. 
+    ```sql
+          SOURCE codes/create_tables/Medications.sql
+    ```  
+    - Check the data in the table. 
+    ```sql
+          SELECT * FROM Medications;
+    ```
+6.	Create the Prescriptions table
+   
+    - Create the table and insert 500 prescriptions data using the following command. 
+    ```sql
+          SOURCE codes/create_tables/Prescriptions.sql
+    ```  
+    - Check the data in the table. 
+    ```sql
+          SELECT * FROM Prescriptions 
+          ORDER BY RAND() LIMIT 20;
+    ```
+7.	Create the Specialties lookup table
+
+    - Create the table and insert 22 specialties data using the following command.
+    ```sql
+          SOURCE codes/create_tables/Specialties.sql
+    ```
+    - Check the data in the table.
+    ```sql
+          SELECT * FROM Specialties;
+    ```
+8.	Create the Diseases table
+
+    - Create the table and insert 60 diseases data, assigning the appropriate specialty_id from the Specialties table.
+    ```sql
+          SOURCE codes/create_tables/Diseases.sql 
+    ```
+    - Check the data in the table.
+    ```sql
+          SELECT * FROM Diseases LIMIT 20;
+     ```
+9.	Link doctors to diseases through their specialties
+
+    - Add a specialty_id column to the Doctors table. Then randomly select 50 doctors and assign each a random specialty_id from the Specialties table.
+    ```sql  
+          SOURCE codes/create_tables/Doctor_specialty_id.sql 
+    ```        
+    - Check which doctors have been assigned a specialty_id.
+    ```sql
+          SELECT name, specialty_id 
+          FROM Doctors 
+          WHERE specialty_id IS NOT NULL;
+    ```
+10.	Create the Treatments junction table
+
+    - Create the Treatments table and populate it with disease_id values from the Diseases table and med_id values from the Medications table. Use    FIND_IN_SET to match each medication name against the comma-separated list in the treatment_guide column of the Diseases table.
+    ```sql
+          SOURCE codes/create_tables/Treatments.sql
+    ```      
+    - Check the data in the table.
+    ```sql
+          SELECT * from Treatments;
+    ```
+11.	Create the Appointments table
+
+    - Create the table and insert 600 appointments records.
+    ```sql
+          SOURCE codes/create_tables/Appointments.sql
+    ```
+    - Check the data in the table.
+    ```sql
+          SELECT * FROM Appointments 
+          ORDER BY RAND() 
+          LIMIT 20;
+    ```
+12.	Create the Lab_tests table
+
+    - Create the table and insert 30 lab tests records.
+    ```sql
+          SOURCE codes/create_tables/Lab_tests.sql
+    ```
+    - Check the data in the table.
+    ```sql
+          SELECT * FROM Lab_tests;
+    ```
+
+13.	Create the Lab_results table
+
+    - Create the table and insert 100 lab results.
+    ```sql
+          SOURCE codes/create_tables/Lab_results.sql
+    ```
+    - Check the data in the table.
+    ```sql
+          SELECT * FROM Lab_results 
+          ORDER BY RAND() 
+          LIMIT 20;
+    ```
+**Congratulations! You’ve created the hospital_db database.**
+
+   Now let’s check which tables we have.
+   
+   ```sql
+         SHOW TABLES;
+   ```
+ 
+  You should see the following output.
+
+   <img width="580" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
+
+  
+  Then check which stored procedures are available to call.
+   ```sql
+         SHOW PROCEDURE STATUS WHERE Db = DATABASE();
+   ```
+ 
+  You should see one stored procedure named selecting_doctor.
+
+   <img width="468" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
+
+Let’s test how the tables work with a variety of SQL queries!
+
+</details>
+
+<details>
+<summary> For Local machine and the root MySQL Account </summary>
+ 
+\
+**Clone the computational_gr4 repository to your Local machine**
+1.  Open Terminal, then navigate to the directory where you want to clone the repository:
+      ```bash
+             cd /absolute/path/on/your/Mac
+      ```
+2.	This guide assumes you have Git installed. Otherwise, see [the Git website!](https://git-scm.com/about) 
+3.	Clone the computational_gr4 repository using the following Git command:
+       ```bash 
+             git clone https://github.com/RLerssupsin/computational_gr4.git
+       ```
+4. You now have the computational_gr4 repository ready to use to create the hospital_db database.
+
+**Connect to MySQL server**
+1.	Navigate to the computational_gr4 directory using the cd command:
+       ```bash
+             cd /absolute/path/on/your/Mac/computational_gr4
+       ```
+2.	Turn on local_infile to allow local files to be imported into the hds MySQL server using the following command:
+       ```bash
+             mysql -u root -p -e "SET GLOBAL local_infile = ON; SHOW GLOBAL VARIABLES LIKE 'local_infile';"
+       ```
+             Password:
+  	
+   You should see an output similar to the following:
+ 
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
+  
+
+
+
+3.	Connect to the MySQL server and specify the computational_gr4 directory for loading local data using the following command:
+       ```bash
+             mysql -u root -p --local-infile=0 \
+    --load-data-local-dir="/absolute/path/on/your/Mac/computational_gr4"
+       ```
+             Password:
+
+4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
+
+    <img width="538" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
+
+**Steps to create the database**
+
+1.	Create and select the hospital_db database using the following command:
+    
+          SOURCE codes/create_tables/Create_hospital_db.sql;
+    
+You should then see an output similar to the following:
+
+   <img width="468" alt="image" src="https://github.com/user-attachments/assets/d6197898-d5b8-4025-a231-86e728a8d948" />
+
+   Check whether the database has been created using the following command:
+  
+          SHOW DATABASES;
+  
+   You should then see hospital_db in the list.
+
+   <img width="184" alt="image" src="https://github.com/user-attachments/assets/7c2465c6-5013-46e4-a135-4be6a68da2d3" />
+   
+   To use hospital_db using following command:
+   
+          USE hospital_db;
 
 2.	Create the Hospitals table
 
@@ -335,7 +574,6 @@ You should then see an output similar to the following:
 Let’s test how the tables work with a variety of SQL queries!
 
 </details>
- 
 
 ## Queries and Functionality
 
