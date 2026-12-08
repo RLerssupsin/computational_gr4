@@ -76,12 +76,11 @@ The database `hospital_db` has 11 tables:
 PK = primary key (unique ID for each row). FK = foreign key (links to another table).
 
 ## Entity Relationship Diagram
-<img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/b4d78659-ce82-4080-93c7-8487db3041dd" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/ERD/ERD_dark.png?raw=true">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/ERD/ERD.png?raw=true">
-  <img width="900" alt="Entity Relationship Diagram" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree.png?raw=true">
+  <img width="1000" alt="Entity Relationship Diagram" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/ERD/ERD.png?raw=true">
 </picture>
 
 \
