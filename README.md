@@ -12,13 +12,13 @@
 <details open>
 <summary><h2> Group members</h2></summary>
 
-| No.  | Name                    |    Program                          | Student ID |
-|-----:|-------------------------|-------------------------------------|-|
-|     1|Hanafi Najeebah          |MSc Health Data Science              |760088245 |
-|     2|Jaroenphol Nuttaporn     |MSc Health Data Science              |760025451
-|     3|Rushanai Lerssupsin      |Genomic Medicine (Data Science)      |720096903 |
-|     4|Farah Salem              |Genomic Medicine (Data Science)      |760058716 |
-|     5|Walker Tabitha           |MSc Health Data Science              |730009384 |
+| No.  | Name                    |    Program                          |
+|-----:|-------------------------|-------------------------------------|
+|     1|Hanafi Najeebah          |MSc Health Data Science              |
+|     2|Jaroenphol Nuttaporn     |MSc Health Data Science              |
+|     3|Rushanai Lerssupsin      |Genomic Medicine (Data Science)      |
+|     4|Farah Salem              |Genomic Medicine (Data Science)      |
+|     5|Walker Tabitha           |MSc Health Data Science              |
 
 </details>
 
