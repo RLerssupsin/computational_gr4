@@ -371,7 +371,7 @@ Let’s test how the tables work with a variety of SQL queries!
        ```bash
              mysql -u root -p -e "SET GLOBAL local_infile = ON; SHOW GLOBAL VARIABLES LIKE 'local_infile';"
        ```
-       <strong>Note:</srong> If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
+       **Note:** If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
   	
              Password:
       
@@ -386,7 +386,7 @@ Let’s test how the tables work with a variety of SQL queries!
        ```bash
              mysql -u root -p --local-infile=1
        ```
-       <strong>Note:</srong> If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
+       **Note:** If you’re using another MySQL account, replace root with your MySQL username and enter your account’s password
   	
              Password:
   	
