@@ -141,8 +141,7 @@ The project demonstrates the use of SQL for:
   	
    You should see an output similar to the following:
  
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
-  
+  <img width="200" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture1.png?raw=true" />
 
 
 
@@ -155,7 +154,7 @@ The project demonstrates the use of SQL for:
 
 4.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
-    <img width="538" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
+    <img width="650" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture2.png?raw=true" />
 
 **Steps to create the database**
 
@@ -165,16 +164,16 @@ The project demonstrates the use of SQL for:
     
 You should then see an output similar to the following:
 
-   <img width="468" alt="image" src="https://github.com/user-attachments/assets/d6197898-d5b8-4025-a231-86e728a8d948" />
-
+   <img width="500" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture3.png?raw=true" />
+   
    Check whether the database has been created using the following command:
     
           SHOW DATABASES;
     
    You should then see hospital_db in the list.
 
-   <img width="184" alt="image" src="https://github.com/user-attachments/assets/7c2465c6-5013-46e4-a135-4be6a68da2d3" />
-
+   <img width="220" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture4.png?raw=true" />
+   
    To use hospital_db using following command:
    
           USE hospital_db;
@@ -330,8 +329,7 @@ You should then see an output similar to the following:
  
   You should see the following output.
 
-   <img width="580" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
-
+   <img width="210" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture5.png?raw=true" />
   
   Then check which stored procedures are available to call.
    ```sql
@@ -340,11 +338,21 @@ You should then see an output similar to the following:
  
   You should see one stored procedure named selecting_doctor.
 
-   <img width="468" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
+   <img width="660" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture6.png?raw=true" />
 
-Let’s test how the tables work with a variety of SQL queries!
+**Let’s test how the tables work with a variety of SQL queries!**
 
 </details>
+
+<!--
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+Database setup instruction for local machine!--------------------------------------------------------------------------------------------------
+-->
 
 <details>
 <summary> For <strong><ins>Local machine</ins></strong> and the <strong><ins>root</ins></strong> or any other MySQL Account </summary>
@@ -377,8 +385,7 @@ Let’s test how the tables work with a variety of SQL queries!
       
    You should see an output similar to the following:
  
-  <img width="500" alt="image" src="https://github.com/user-attachments/assets/7c4fe98e-27a2-4633-b4f4-6026e9f44daa" />
-  
+   <img width="200" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture1.png?raw=true" />
 
 
 
@@ -393,7 +400,7 @@ Let’s test how the tables work with a variety of SQL queries!
 
 5.	You should now be connected to the MySQL server and see the mysql> prompt, as shown below:
 
-    <img width="538" alt="image" src="https://github.com/user-attachments/assets/a210c4e8-1ca3-47bf-ac57-3cd315ab0f0c" />
+    <img width="650" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture2.png?raw=true" />
 
 **Steps to create the database**
 
@@ -403,7 +410,7 @@ Let’s test how the tables work with a variety of SQL queries!
     
 You should then see an output similar to the following:
 
-   <img width="468" alt="image" src="https://github.com/user-attachments/assets/d6197898-d5b8-4025-a231-86e728a8d948" />
+   <img width="500" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture3.png?raw=true" />
 
    Check whether the database has been created using the following command:
   
@@ -411,7 +418,7 @@ You should then see an output similar to the following:
   
    You should then see hospital_db in the list.
 
-   <img width="184" alt="image" src="https://github.com/user-attachments/assets/7c2465c6-5013-46e4-a135-4be6a68da2d3" />
+   <img width="220" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture4.png?raw=true" />
    
    To use hospital_db using following command:
    
@@ -568,7 +575,7 @@ You should then see an output similar to the following:
  
   You should see the following output.
 
-   <img width="580" alt="image" src="https://github.com/user-attachments/assets/418a1509-d2a2-41c1-86cb-1de7dbd54c3a" />
+   <img width="210" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture5.png?raw=true" />
 
   
   Then check which stored procedures are available to call.
@@ -578,11 +585,24 @@ You should then see an output similar to the following:
  
   You should see one stored procedure named selecting_doctor.
 
-   <img width="468" alt="image" src="https://github.com/user-attachments/assets/60dfb934-67be-48b0-88d5-51abb4152dd3" /> 
 
-Let’s test how the tables work with a variety of SQL queries!
+   <img width="660" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/images/Picture6.png?raw=true" />
+   
+\
+**Let’s test how the tables work with a variety of SQL queries!**
 
 </details>
+
+<!--
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+SQL queries!-------------------------------------------------------------------------------------------------------------------------------
+-->
 
 ## Queries and Functionality
 
