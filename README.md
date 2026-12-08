@@ -886,7 +886,12 @@ Checking weather the patient's address has been updated
 </details>
 
 ## Project Files
-<img width="500" alt="image" src="https://github.com/RLerssupsin/computational_gr4/blob/main/project_plan/github_folder_tree/github_folder_tree.png?raw=true" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree_dark.png?raw=true">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree.png?raw=true">
+  <img alt="GitHub folders tree" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree.png?raw=true">
+</picture>
 
 \
 The computational_gr4 repository has four folders and two files containing different parts of the project. The folder "codes" contains the individual SQL scripts create_tables) written by different group members for creating the database, defining tables and data insertion. The raw_data file holds the data generated for the appointments, diseases, prescriptions and lab_results table. The database folder holds the SQL script with all the codes used in building the database and the tables present within. The project plan folder contains five separate subfolders: the ERD, the flowchart, the GitHub folder tree, task division flow and the version control flow. The flowchart folder also holds four flowchart diagrams.The Github folder tree holds a diagram that shows the full structure of the project's public repository. The task division folder contains the diagram showing how tasks were split between the team and which team member undertook a specific task. The version control folder shows what parts of the project were carried out on the GitHub Web Interface and the parts done on Terminal. The sql_queries folder contains sql scripts with the codes to run the query tasks required by the project. The README file is also present on the repository providing a detailed explanation of the project tasks and the html file holds the code used to design the GitHub webpage. 
