@@ -915,7 +915,7 @@ Checking weather the patient's address has been updated
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RLerssupsin/computational_gr4/refs/heads/RLerssupsin/project_plan/github_folder_tree/github_folder_tree_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree.png?raw=true">
-  <img width="500" alt="GitHub folders tree" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree.png?raw=true">
+  <img width="450" alt="GitHub folders tree" src="https://github.com/RLerssupsin/computational_gr4/blob/RLerssupsin/project_plan/github_folder_tree/github_folder_tree.png?raw=true">
 </picture>
 
 \
